@@ -10,7 +10,7 @@ const WEDDING_CONFIG = {
     shortName: "Vũ Sang",
     father: "Vũ Văn Tùng",
     mother: "Lại Thị Phượng",
-    address: "Xóm 6 Phúc Thắng, Xã Rạng Đông, H. Nghĩa Hưng, T. Ninh Bình",
+    address: "Xóm 6 Phúc Thắng, xã Rạng Đông, tỉnh Ninh Bình",
     phone: "0337429431",
     avatar: "images/NTD07810.jpg",
     avatarFallback: "https://lh3.googleusercontent.com/d/1wqVSMSgOSMNuvcaBRvY4ZyQBpH_RFyk4=w800",
@@ -28,7 +28,7 @@ const WEDDING_CONFIG = {
     shortName: "Hồng Ngọc",
     father: "Lưu Mạnh Thường",
     mother: "Ngô Thị Thơm",
-    address: "Khu 6 Hương Xạ, Xã Yên Kỳ, Huyện Hạ Hòa, T. Phú Thọ",
+    address: "Khu 6, xã Yên Kỳ, tỉnh Phú Thọ",
     phone: "0962262270",
     avatar: "images/NTD07890.jpg",
     avatarFallback: "https://lh3.googleusercontent.com/d/1pz0qjlUBmDudsFGDVCy4CS13uYK1nLPR=w800",
@@ -67,57 +67,8 @@ const WEDDING_CONFIG = {
   },
 
   // 6. TIỆC CƯỚI TƯ GIA NHÀ TRAI (NINH BÌNH) - Chuẩn theo ảnh thiệp in
-  eventGroom: {
-    side: "groom",
-    sideLabel: "Nhà Trai",
-    invitationType: "Thiệp Mời Thành Hôn",
-    title: "Tiệc Cưới Tư Gia Nhà Trai",
-    subTitle: "Thân mời anh em, bạn bè và các em tới chung vui và chia sẻ khoảnh khắc ý nghĩa này cùng vợ chồng mình!",
-    // Mốc thời gian bắt đầu đón khách: 08:00 sáng Chủ Nhật 20/12/2026
-    solarDate: "2026-12-20T08:00:00", 
-    solarDateText: "Chủ Nhật, 20 . 12 . 2026",
-    lunarDateText: "Nhằm ngày 12/11 năm Bính Ngọ",
-    timeText: "Vào lúc: 08:00",
-    locationName: "Tư gia Nhà Trai",
-    hallName: "Lễ Thành Hôn",
-    address: "Xóm 6 Phúc Thắng, Xã Rạng Đông, Tỉnh Ninh Bình",
-    mapUrl: "https://maps.google.com/?q=X%C3%B3m+6+Ph%C3%BAc+Th%E1%BA%AFng,+R%E1%BA%A1ng+%C4%90%C3%B4ng,+Ninh+B%C3%ACnh",
-    timeline: [
-      { time: "08:00", title: "Đón Tiếp Khách Mời", desc: "Đón tiếp anh em, bạn bè, người thương tới chung vui bữa cơm thân mật tại Tư gia Nhà Trai" },
-      { time: "11:50", title: "Đón Dâu Về Tư Gia", desc: "Đón dâu & Đoàn nhà gái về tới tư gia Nhà Trai" },
-      { time: "12:00", title: "Bắt Đầu Hôn Lễ & Khai Tiệc", desc: "Nghi thức thành hôn thiêng liêng, trao nhẫn thề nguyền và khai tiệc chúc mừng" },
-      { time: "13:00", title: "Mini Game & Giao Lưu", desc: "Giao lưu âm nhạc acoustic, mini game và chụp ảnh kỷ niệm" }
-    ]
-  },
-
-    // 7. TIỆC CƯỚI & LỄ VU QUY NHÀ GÁI (PHÚ THỌ) - Chuẩn 100% theo mẫu thiệp in
-  eventBride: {
-    side: "bride",
-    sideLabel: "Nhà Gái",
-    invitationType: "Thiệp Mời Vu Quy & Tiệc Mừng",
-    title: "Hồng Ngọc & Vũ Sang — Lễ Vu Quy & Tiệc Mừng",
-    subTitle: "Tới dự bữa cơm thân mật chung vui cùng gia đình chúng tôi mừng ngày thành hôn của con gái!",
-    // Tiệc cưới chính Nhà Gái: Thứ Bảy, 19/12/2026
-    solarDate: "2026-12-19T10:00:00", 
-    solarDateText: "Thứ Bảy, 19 . 12 . 2026",
-    lunarDateText: "Nhằm ngày 11/11 năm Bính Ngọ",
-    timeText: "Tiệc Cưới Nhà Gái",
-    locationName: "Nhà Hàng Sơn Tám",
-    hallName: "Tiệc Mừng Vu Quy",
-    address: "Khu 6, Xã Yên Kỳ, Huyện Hạ Hòa, Tỉnh Phú Thọ",
-    mapUrl: "https://www.google.com/maps/search/?api=1&query=Nh%C3%A0+h%C3%A0ng+S%C6%A1n+T%C3%A1m+Khu+6+Y%C3%AAn+K%E1%BB%B3+H%E1%BA%A1+H%C3%B2a+Ph%C3%BA+Th%E1%BB%8D",
-    ceremony: {
-      title: "Lễ Vu Quy (Nghi thức Xuất Giá)",
-      timeText: "Vào lúc: 12:00",
-      solarDateText: "Chủ Nhật, 20 . 12 . 2026",
-      lunarDateText: "Nhằm ngày 12/11 năm Bính Ngọ",
-      locationName: "Tư gia Nhà Gái",
-      address: "Khu 6 Hương Xạ, Xã Yên Kỳ, Huyện Hạ Hòa, T. Phú Thọ",
-      mapUrl: "https://www.google.com/maps/search/?api=1&query=Khu+6+H%C6%B0%C6%A1ng+X%E1%BA%A1+Y%C3%AAn+K%E1%BB%B3+H%E1%BA%A1+H%C3%B2a+Ph%C3%BA+Th%E1%BB%8D"
-    },
-    representative: "Đại diện gia đình: Ông bà Lưu Mạnh Thường & Ngô Thị Thơm kính báo",
-    subQuote: "Sự hiện diện của Quý vị là niềm vinh hạnh sâu sắc đối với gia đình chúng tôi!"
-  },
+  eventGroom: WEDDING_DETAILS.groom,
+  eventBride: WEDDING_DETAILS.bride,
 
   // Sự kiện mặc định (Nhà Trai)
   get event() {

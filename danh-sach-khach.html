@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Quản Lý & Tạo Link Thiệp Cưới Hàng Loạt | Văn Sang & Hồng Ngọc</title>
+  <title>Quản Lý & Tạo Link Thiệp Cưới Hàng Loạt | Vũ Sang & Hồng Ngọc</title>
   <link rel="stylesheet" href="style.css">
   <style>
     body {
@@ -186,6 +186,7 @@
       text-decoration: underline;
     }
   </style>
+<link rel="stylesheet" href="olive-theme.css">
 </head>
 <body>
 
@@ -219,7 +220,7 @@ Gia đình Bác Hùng"></textarea>
       <label for="msg-template">
         💬 Mẫu tin nhắn gửi kèm qua Zalo / Facebook Messenger:
       </label>
-      <textarea id="msg-template" class="msg-template-input">Thân gửi {Tên}, chúng mình xin gửi thiệp cưới online mời bạn tới chung vui cùng gia đình chúng mình nhé: {Link} . Rất mong được đón tiếp bạn!</textarea>
+      <textarea id="msg-template" class="msg-template-input">Thân gửi {Tên}, Sang & Ngọc trân trọng mời bạn tới dự bữa cơm thân mật ngày 19/12/2026 tại tư gia nhà trai và lễ Thành Hôn lúc 12:00 ngày 20/12/2026: {Link}. Rất hân hạnh được đón tiếp!</textarea>
       <div style="font-size: 11px; color: var(--text-muted); margin-top: 4px;">
         * <code>{Tên}</code> sẽ tự thay bằng tên người nhận, <code>{Link}</code> sẽ tự thay bằng link thiệp riêng.
       </div>
@@ -302,6 +303,7 @@ Gia đình Bác Hùng"></textarea>
       msgTemplateInput.value = savedTemplate;
     }
 
+    let currentTargetSide = "groom";
     renderTable();
 
     // Lưu mẫu tin nhắn khi thay đổi
@@ -362,14 +364,14 @@ Gia đình Bác Hùng"></textarea>
       });
     });
 
-    let currentTargetSide = "groom";
+
 
     function switchTargetSide(side) {
       currentTargetSide = side;
       if (side === "bride") {
-        msgTemplateInput.value = "Thân gửi {Tên}, Hồng Ngọc & Văn Sang xin gửi thiệp mời Vu Quy online mời bạn tới chung vui bữa cơm thân mật tại Tư gia Nhà Gái (Phú Thọ) vào ngày 20/12/2026: {Link} . Rất mong được đón tiếp bạn!";
+        msgTemplateInput.value = "Thân gửi {Tên}, Hồng Ngọc & Vũ Sang xin gửi thiệp mời Vu Quy online mời bạn tới chung vui bữa cơm thân mật tại Nhà hàng Sơn Tám (Phú Thọ) ngày 19/12/2026 và lễ Vu Quy 06:00 ngày 20/12/2026 tại tư gia nhà gái: {Link} . Rất mong được đón tiếp bạn!";
       } else {
-        msgTemplateInput.value = "Thân gửi {Tên}, Sang & Ngọc xin gửi thiệp cưới online mời bạn tới chung vui bữa cơm thân mật tại Tư gia Nhà Trai (Ninh Bình) vào ngày 20/12/2026: {Link} . Rất mong được đón tiếp bạn!";
+        msgTemplateInput.value = "Thân gửi {Tên}, Sang & Ngọc xin gửi thiệp cưới online mời bạn tới chung vui bữa cơm thân mật tại tư gia nhà trai (Ninh Bình) ngày 19/12/2026 và lễ Thành Hôn 12:00 ngày 20/12/2026: {Link} . Rất mong được đón tiếp bạn!";
       }
       renderTable();
     }
