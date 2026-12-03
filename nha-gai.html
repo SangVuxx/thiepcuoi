@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>Thiệp Mời Vu Quy | Lưu Thị Hồng Ngọc & Vũ Văn Sang</title>
+  <title>Thiệp Mời Vu Quy | Hồng Ngọc & Vũ Sang</title>
   
   <!-- Open Graph Meta Tags -->
-  <meta property="og:title" content="Thiệp Mời Vu Quy: Lưu Thị Hồng Ngọc & Vũ Văn Sang">
+  <meta property="og:title" content="Thiệp Mời Vu Quy: Hồng Ngọc & Vũ Sang">
   <meta property="og:description" content="Trân trọng kính mời bạn tới tham dự lễ thành hôn và chung vui cùng gia đình chúng mình vào Chủ Nhật, ngày 20/12/2026!">
   <meta property="og:image" content="https://lh3.googleusercontent.com/d/1hwAjqchG3nYENmPB3L_BgyZljF1CzdQV=w1200">
   <meta property="og:type" content="website">
@@ -33,6 +33,7 @@
       --crimson-vivid: #a81c30;
       --crimson-velvet: #540913;
       --crimson-light: #fbecee;
+      --crimson-soft: #fdf2f4;
       --crimson-border: rgba(142, 21, 38, 0.25);
 
       --gold-primary: #cba14d;
@@ -323,9 +324,9 @@
 
     /* Hộp tiệc bạn bè */
     .party-invite-box {
-      background: linear-gradient(180deg, #ffffff 0%, #fdf8f9 100%); border: 1.5px solid var(--crimson-border);
-      border-radius: var(--radius-sm); padding: 32px 24px; text-align: center; margin-bottom: 32px;
-      box-shadow: 0 6px 20px rgba(142, 21, 38, 0.05); position: relative;
+      background: transparent; border: none;
+      border-radius: 0; padding: 8px 0 4px; text-align: center; margin-bottom: 24px;
+      box-shadow: none; position: relative;
     }
     .party-invite-title { font-family: var(--font-title); font-size: 12px; letter-spacing: 3px; text-transform: uppercase; color: var(--crimson-royal); font-weight: 700; margin-bottom: 10px; }
     .party-invite-title .guest-name-display { color: var(--crimson-royal); font-family: var(--font-editorial); font-size: 26px; text-transform: none; font-weight: 700; display: block; margin-top: 4px; }
@@ -446,7 +447,7 @@
     .wish-content { font-size: 14px; color: var(--text-dark); line-height: 1.55; }
 
     /* RSVP */
-    .rsvp-section { padding: 58px 26px; background: var(--pure-white); }
+    .rsvp-section { padding: 58px 26px; background: #fbfaf8; }
     .rsvp-card {
       max-width: 520px; margin: 0 auto; background: linear-gradient(180deg, #ffffff 0%, #fdf8f9 100%);
       border: 1.5px solid var(--crimson-border); border-radius: var(--radius-md); padding: 30px; box-shadow: var(--shadow-card);
@@ -860,121 +861,256 @@
 
   
     /* ==========================================================================
-       HAI KHỐI SỰ KIỆN TIỆC CƯỚI & LỄ VU QUY NHÀ GÁI (THEO THIỆP IN)
+       HAI KHỐI SỰ KIỆN TIỆC CƯỚI & LỄ VU QUY NHÀ GÁI (ROYAL LUXURY CARDS)
        ========================================================================== */
     .party-events-grid {
       display: grid;
-      grid-template-columns: 1fr;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 18px;
-      margin-bottom: 22px;
-      text-align: left;
+      margin-bottom: 24px;
+      text-align: center;
     }
     .party-event-subcard {
       background: #ffffff;
-      border: 1.5px solid var(--gold-border);
-      border-radius: var(--radius-sm);
-      padding: 22px 20px;
-      box-shadow: 0 4px 16px rgba(142, 21, 38, 0.04);
+      border: 1px solid rgba(203, 161, 77, 0.28);
+      border-radius: 14px;
+      padding: 26px 18px 22px;
+      box-shadow: 0 8px 26px rgba(104, 13, 25, 0.05);
       position: relative;
-      transition: all 0.3s ease;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+    }
+    .party-event-subcard::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--gold-primary), var(--gold-light), var(--gold-primary));
     }
     .party-event-subcard:hover {
-      border-color: var(--crimson-border);
-      box-shadow: 0 8px 24px rgba(142, 21, 38, 0.1);
-      transform: translateY(-2px);
+      border-color: rgba(142, 21, 38, 0.32);
+      box-shadow: 0 12px 32px rgba(142, 21, 38, 0.1);
+      transform: translateY(-3px);
     }
     .party-event-subcard.featured-party {
-      border: 2px solid var(--crimson-royal);
-      background: linear-gradient(180deg, #ffffff 0%, #fffbfb 100%);
+      border: 1px solid rgba(142, 21, 38, 0.24);
+      background: linear-gradient(180deg, #fffdfd 0%, #fdf6f7 100%);
+      box-shadow: 0 10px 28px rgba(142, 21, 38, 0.07);
+    }
+    .party-event-subcard.featured-party::after {
+      background: linear-gradient(90deg, var(--crimson-deep), var(--crimson-royal), var(--gold-primary), var(--crimson-royal), var(--crimson-deep));
     }
     .party-badge-pill {
       display: inline-flex;
       align-items: center;
+      justify-content: center;
       gap: 6px;
-      padding: 5px 14px;
+      padding: 6px 14px;
       border-radius: var(--radius-pill);
-      background: var(--crimson-soft);
+      background: linear-gradient(135deg, #fdf3f4 0%, #f9eaec 100%);
       color: var(--crimson-royal);
+      border: 1px solid rgba(142, 21, 38, 0.18);
       font-family: var(--font-title);
-      font-size: 11.5px;
+      font-size: 10.5px;
       font-weight: 700;
-      letter-spacing: 1px;
+      letter-spacing: 0.9px;
       text-transform: uppercase;
-      margin-bottom: 12px;
+      white-space: nowrap;
+      margin-bottom: 16px;
+      position: relative;
+      z-index: 1;
     }
     .party-event-subcard.featured-party .party-badge-pill {
-      background: var(--crimson-royal);
-      color: #ffffff;
+      background: linear-gradient(135deg, var(--crimson-royal) 0%, var(--crimson-deep) 100%);
+      color: #fff8ea;
+      border-color: transparent;
+      box-shadow: 0 4px 12px rgba(142, 21, 38, 0.2);
+    }
+    .party-date-crest {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin-bottom: 10px;
+      position: relative;
+      z-index: 1;
+    }
+    .party-day-label {
+      font-family: var(--font-title);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--gold-dark);
+      margin-bottom: 2px;
+    }
+    .party-day-number {
+      font-family: var(--font-serif);
+      font-size: 46px;
+      font-weight: 700;
+      line-height: 1;
+      color: var(--crimson-royal);
+      margin: 4px 0 3px;
+      text-shadow: 0 2px 10px rgba(142, 21, 38, 0.08);
+    }
+    .party-year-label {
+      font-family: var(--font-title);
+      font-size: 11px;
+      letter-spacing: 3px;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+    .party-time-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 2px 0;
+      color: var(--gold-dark);
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 4px;
+      position: relative;
+      z-index: 1;
+    }
+    .party-time-pill.highlight-time {
+      color: var(--crimson-royal);
     }
     .party-subcard-time {
       font-family: var(--font-serif);
-      font-size: 24px;
+      font-size: 20px;
       font-weight: 700;
       color: var(--crimson-royal);
       margin-bottom: 3px;
       line-height: 1.25;
     }
-    .party-subcard-solar {
-      font-size: 15.5px;
-      font-weight: 600;
-      color: var(--text-dark);
-      margin-bottom: 2px;
-    }
     .party-subcard-lunar {
       font-family: var(--font-editorial);
-      font-size: 14.5px;
+      font-size: 14px;
       font-style: italic;
       color: var(--gold-dark);
-      margin-bottom: 12px;
+      margin-bottom: 2px;
+      position: relative;
+      z-index: 1;
+    }
+    .party-card-divider {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      margin: 12px 0;
+      position: relative;
+      z-index: 1;
+    }
+    .party-card-divider::before,
+    .party-card-divider::after {
+      content: '';
+      height: 1px;
+      width: 34px;
+      background: linear-gradient(90deg, transparent, var(--gold-primary));
+    }
+    .party-card-divider::after {
+      background: linear-gradient(90deg, var(--gold-primary), transparent);
+    }
+    .party-card-divider span {
+      width: 6px;
+      height: 6px;
+      background: var(--gold-primary);
+      transform: rotate(45deg);
+      display: block;
+    }
+    .party-venue-label {
+      font-family: var(--font-title);
+      font-size: 10px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--gold-dark);
+      font-weight: 700;
+      margin-bottom: 3px;
+      position: relative;
+      z-index: 1;
     }
     .party-subcard-venue {
       font-family: var(--font-serif);
-      font-size: 19px;
+      font-size: 18.5px;
       font-weight: 700;
       color: var(--text-dark);
-      margin-bottom: 3px;
+      margin-bottom: 4px;
+      position: relative;
+      z-index: 1;
     }
     .party-subcard-address {
-      font-size: 13.5px;
+      font-size: 13px;
       color: var(--text-muted);
       line-height: 1.5;
-      margin-bottom: 14px;
+      margin-bottom: 18px;
+      max-width: 260px;
+      position: relative;
+      z-index: 1;
     }
     .btn-subcard-map {
+      margin-top: auto;
       display: inline-flex;
       align-items: center;
+      justify-content: center;
       gap: 7px;
-      padding: 9px 18px;
+      width: 100%;
+      max-width: 245px;
+      padding: 10px 16px;
       border-radius: var(--radius-pill);
-      background: #fbf5ee;
-      border: 1px solid var(--gold-border);
+      background: #ffffff;
+      border: 1.5px solid var(--crimson-border);
       color: var(--crimson-royal);
       font-size: 12.5px;
       font-weight: 600;
       text-decoration: none;
       transition: all 0.25s ease;
+      position: relative;
+      z-index: 1;
     }
     .btn-subcard-map:hover {
       background: var(--crimson-royal);
       color: #ffffff;
       border-color: var(--crimson-royal);
+      box-shadow: 0 6px 16px rgba(142, 21, 38, 0.22);
+      transform: translateY(-1.5px);
     }
     .party-event-subcard.featured-party .btn-subcard-map {
       background: linear-gradient(135deg, var(--crimson-royal) 0%, var(--crimson-deep) 100%);
       color: #ffffff;
       border-color: var(--crimson-royal);
+      box-shadow: 0 5px 15px rgba(142, 21, 38, 0.24);
     }
     .party-event-subcard.featured-party .btn-subcard-map:hover {
       background: linear-gradient(135deg, var(--crimson-deep) 0%, #300208 100%);
       transform: translateY(-1.5px);
+      box-shadow: 0 8px 20px rgba(142, 21, 38, 0.34);
+    }
+    @media (max-width: 640px) {
+      .party-events-grid {
+        grid-template-columns: 1fr;
+        gap: 16px;
+      }
+      .party-event-subcard {
+        padding: 24px 16px 20px;
+      }
+      .party-day-number {
+        font-size: 42px;
+      }
     }
     .family-rep-box {
-      background: #faf6f0;
-      border-radius: var(--radius-sm);
-      border: 1px dashed var(--gold-border);
-      padding: 16px 20px;
+      background: transparent;
+      border-radius: 0;
+      border: none;
+      border-top: 1px solid rgba(203, 161, 77, 0.28);
+      padding: 18px 10px 0;
       text-align: center;
-      margin-top: 20px;
+      margin-top: 22px;
     }
     .family-rep-title {
       font-family: var(--font-title);
@@ -2063,9 +2199,9 @@
       <div class="hero-monogram reveal-item reveal-zoom">N &amp; S</div>
       <div class="hero-subtitle reveal-item reveal-up delay-1">Lễ Vu Quy &bull; Tiệc Mừng</div>
       <h1 class="hero-names reveal-item reveal-up delay-2">
-        <span class="bride-fullname">Lưu Thị Hồng Ngọc</span>
+        <span class="bride-fullname">Hồng Ngọc</span>
         <span class="name-divider">&amp;</span>
-        <span class="groom-fullname">Vũ Văn Sang</span>
+        <span class="groom-fullname">Vũ Sang</span>
       </h1>
       
       <div class="hero-date-badge reveal-item reveal-up delay-3" id="party-solar-date">Thứ Bảy, 19 Tháng 12 Năm 2026</div>
@@ -2073,13 +2209,13 @@
       <!-- Khung Ảnh Cưới Cặp Đôi (Hero Portrait) -->
       <div class="hero-couple-frame reveal-item reveal-zoom delay-3">
         <div class="hero-couple-img-wrap">
-          <img id="hero-cover-img" src="images/NTD07535.jpg" onerror="this.onerror=null; this.src='https://lh3.googleusercontent.com/d/1hwAjqchG3nYENmPB3L_BgyZljF1CzdQV=w1200';" alt="Lưu Thị Hồng Ngọc &amp; Vũ Văn Sang" />
+          <img id="hero-cover-img" src="images/NTD07535.jpg" onerror="this.onerror=null; this.src='https://lh3.googleusercontent.com/d/1hwAjqchG3nYENmPB3L_BgyZljF1CzdQV=w1200';" alt="Hồng Ngọc &amp; Vũ Sang" />
         </div>
         <div class="hero-couple-badge">The Wedding &bull; Ngọc &amp; Sang</div>
       </div>
 
       <div class="hero-quote-card reveal-item reveal-up delay-4">
-        <p id="quote-text">“Tới dự bữa cơm thân mật chung vui cùng gia đình chúng tôi mừng ngày thành hôn của con gái!”</p>
+        <p id="quote-text">“Tới dự bữa cơm thân mật chung vui cùng gia đình chúng tôi mừng ngày thành hôn!”</p>
       </div>
 
       <!-- Đồng hồ đếm ngược -->
@@ -2121,15 +2257,14 @@
           <div class="couple-profiles-grid">
             <div class="profile-card bride-card">
               <div class="profile-avatar-wrap">
-                <img id="bride-avatar-img" src="images/NTD07890.jpg" onerror="this.onerror=null; this.src='https://lh3.googleusercontent.com/d/1pz0qjlUBmDudsFGDVCy4CS13uYK1nLPR=w800';" alt="Cô Dâu Lưu Thị Hồng Ngọc" />
+                <img id="bride-avatar-img" src="images/NTD07890.jpg" onerror="this.onerror=null; this.src='https://lh3.googleusercontent.com/d/1pz0qjlUBmDudsFGDVCy4CS13uYK1nLPR=w800';" alt="Cô Dâu Hồng Ngọc" />
               </div>
               <div class="profile-role">CÔ DÂU</div>
-              <div class="profile-name"><span class="bride-fullname">Lưu Thị Hồng Ngọc</span></div>
+              <div class="profile-name"><span class="bride-fullname">Hồng Ngọc</span></div>
               <div class="profile-parents">
-                Con của:<br>
                 <span id="bride-father">Ông: Lưu Mạnh Thường</span><br>
                 <span id="bride-mother">Bà: Ngô Thị Thơm</span>
-                <div class="profile-hometown" style="font-size: 11.5px; color: var(--text-muted); margin-top: 4px;">Khu 6 Hương Xạ, Xã Yên Kỳ, Huyện Hạ Hòa, T. Phú Thọ</div>
+                <div class="profile-hometown" style="font-size: 11.5px; color: var(--text-muted); margin-top: 4px;">Khu 6, Xã Yên Kỳ, Tỉnh Phú Thọ</div>
               </div>
             </div>
             
@@ -2139,24 +2274,23 @@
 
             <div class="profile-card groom-card">
               <div class="profile-avatar-wrap">
-                <img id="groom-avatar-img" src="images/NTD07810.jpg" onerror="this.onerror=null; this.src='https://lh3.googleusercontent.com/d/1wqVSMSgOSMNuvcaBRvY4ZyQBpH_RFyk4=w800';" alt="Chú Rể Vũ Văn Sang" />
+                <img id="groom-avatar-img" src="images/NTD07810.jpg" onerror="this.onerror=null; this.src='https://lh3.googleusercontent.com/d/1wqVSMSgOSMNuvcaBRvY4ZyQBpH_RFyk4=w800';" alt="Chú Rể Vũ Sang" />
               </div>
               <div class="profile-role">CHÚ RỂ</div>
-              <div class="profile-name"><span class="groom-fullname">Vũ Văn Sang</span></div>
+              <div class="profile-name"><span class="groom-fullname">Vũ Sang</span></div>
               <div class="profile-parents">
-                Con của:<br>
                 <span id="groom-father">Ông: Vũ Văn Tùng</span><br>
                 <span id="groom-mother">Bà: Lại Thị Phượng</span>
-                <div class="profile-hometown" style="font-size: 11.5px; color: var(--text-muted); margin-top: 4px;">Xóm 6 Phúc Thắng, Xã Rạng Đông, H. Nghĩa Hưng, T. Ninh Bình</div>
+                <div class="profile-hometown" style="font-size: 11.5px; color: var(--text-muted); margin-top: 4px;">Xóm 2 Phúc Thắng, Xã Rạng Đông, Tỉnh Ninh Bình</div>
               </div>
             </div>
           </div>
         </div>
 
         <div class="couple-names-formal">
-          <span class="name bride-fullname reveal-item reveal-left delay-3">Lưu Thị Hồng Ngọc</span>
+          <span class="name bride-fullname reveal-item reveal-left delay-3">Hồng Ngọc</span>
           <span class="and reveal-item reveal-zoom delay-3">&amp;</span>
-          <span class="name groom-fullname reveal-item reveal-right delay-4">Vũ Văn Sang</span>
+          <span class="name groom-fullname reveal-item reveal-right delay-4">Vũ Sang</span>
         </div>
 
         <!-- Hộp Thông Tin Tiệc Cưới & Lễ Vu Quy Nhà Gái Chuẩn Theo Thiệp In -->
@@ -2164,7 +2298,7 @@
           <div class="party-invite-title reveal-item reveal-up delay-3">Trân Trọng Kính Mời:</div>
           <div class="guest-name-display reveal-item reveal-zoom delay-3" style="color: var(--crimson-royal); font-family: var(--font-editorial); font-size: 28px; font-weight: 700; margin: 4px 0 10px;">Bạn Bè Người Thương</div>
           <p class="party-invite-desc reveal-item reveal-up delay-3" style="font-size: 15.5px; max-width: 500px; margin: 0 auto 20px; line-height: 1.6;">
-            Tới dự bữa cơm thân mật chung vui cùng gia đình chúng tôi mừng ngày thành hôn của con gái!
+            Tới dự bữa cơm thân mật chung vui cùng gia đình chúng tôi mừng ngày thành hôn!
           </p>
           
           <div class="divider-ornament reveal-item reveal-zoom delay-3" style="margin: 12px 0 24px;">
@@ -2180,31 +2314,51 @@
             <div class="party-event-subcard featured-party reveal-item reveal-zoom delay-3">
               <div class="party-badge-pill">
                 <span>🍽️</span>
-                <span>Tiệc Cưới &amp; Bữa Cơm Thân Mật</span>
+                <span>Tiệc Cưới Thân Mật</span>
               </div>
-              <div class="party-subcard-time" id="party-time-text">Thứ Bảy, 19 . 12 . 2026</div>
+              <div class="party-date-crest">
+                <div class="party-day-label">Thứ Bảy &bull; Tháng 12</div>
+                <div class="party-day-number">19</div>
+                <div class="party-year-label">Năm 2026</div>
+              </div>
+              <div class="party-time-pill">
+                <span>🥂</span>
+                <span>Theo lời mời riêng</span>
+              </div>
               <div class="party-subcard-lunar" id="party-lunar-date">(Nhằm ngày 11 tháng 11 năm Bính Ngọ)</div>
+              <div class="party-card-divider"><span></span></div>
+              <div class="party-venue-label">Địa Điểm Tổ Chức</div>
               <div class="party-subcard-venue" id="party-venue-name">Nhà Hàng Sơn Tám</div>
-              <div class="party-subcard-address" id="party-address-text">Khu 6, Xã Yên Kỳ, Huyện Hạ Hòa, Tỉnh Phú Thọ</div>
-              <a id="btn-google-map" href="https://www.google.com/maps/search/?api=1&query=Nh%C3%A0+h%C3%A0ng+S%C6%A1n+T%C3%A1m+Khu+6+Y%C3%AAn+K%E1%BB%B3+H%E1%BA%A1+H%C3%B2a+Ph%C3%BA+Th%E1%BB%8D" target="_blank" rel="noopener" class="btn-subcard-map">
+              <div class="party-subcard-address" id="party-address-text">Khu 6, Xã Yên Kỳ, Tỉnh Phú Thọ</div>
+              <a id="btn-google-map" href="https://www.google.com/maps/search/?api=1&query=Nh%C3%A0+h%C3%A0ng+S%C6%A1n+T%C3%A1m%2C+Khu+6%2C+X%C3%A3+Y%C3%AAn+K%E1%BB%B3%2C+T%E1%BB%89nh+Ph%C3%BA+Th%E1%BB%8D" target="_blank" rel="noopener" class="btn-subcard-map">
                 <svg width="15" height="15" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
-                <span>Chỉ Đường Tới Nhà Hàng Sơn Tám</span>
+                <span>Chỉ Đường Nhà Hàng Sơn Tám</span>
               </a>
             </div>
 
             <!-- Sự Kiện 2: LỄ VU QUY (Tại Tư Gia Nhà Gái) -->
             <div class="party-event-subcard reveal-item reveal-zoom delay-4">
-              <div class="party-badge-pill" style="background: #fdf2f4; color: var(--crimson-royal);">
+              <div class="party-badge-pill">
                 <span>🌸</span>
-                <span>Lễ Vu Quy (Nghi Thức Xuất Giá)</span>
+                <span>Lễ Vu Quy &bull; Xuất Giá</span>
               </div>
-              <div class="party-subcard-time" style="font-size: 21px;">12 Giờ 00 &bull; Chủ Nhật, 20 . 12 . 2026</div>
+              <div class="party-date-crest">
+                <div class="party-day-label">Chủ Nhật &bull; Tháng 12</div>
+                <div class="party-day-number">20</div>
+                <div class="party-year-label">Năm 2026</div>
+              </div>
+              <div class="party-time-pill highlight-time">
+                <span>🕒</span>
+                <span>Vào lúc: 12 Giờ 00</span>
+              </div>
               <div class="party-subcard-lunar">(Nhằm ngày 12 tháng 11 năm Bính Ngọ)</div>
+              <div class="party-card-divider"><span></span></div>
+              <div class="party-venue-label">Địa Điểm Tổ Chức</div>
               <div class="party-subcard-venue">Tư Gia Nhà Gái</div>
-              <div class="party-subcard-address">Khu 6 Hương Xạ, Xã Yên Kỳ, Huyện Hạ Hòa, T. Phú Thọ</div>
-              <a href="https://www.google.com/maps/search/?api=1&query=Khu+6+H%C6%B0%C6%A1ng+X%E1%BA%A1+Y%C3%AAn+K%E1%BB%B3+H%E1%BA%A1+H%C3%B2a+Ph%C3%BA+Th%E1%BB%8D" target="_blank" rel="noopener" class="btn-subcard-map" style="background: #fbf7f0; color: #624b33; border-color: #dfd4c4;">
+              <div class="party-subcard-address">Khu 6, Xã Yên Kỳ, Tỉnh Phú Thọ</div>
+              <a href="https://www.google.com/maps/search/?api=1&query=Khu+6%2C+X%C3%A3+Y%C3%AAn+K%E1%BB%B3%2C+T%E1%BB%89nh+Ph%C3%BA+Th%E1%BB%8D" target="_blank" rel="noopener" class="btn-subcard-map">
                 <svg width="15" height="15" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
-                <span>Chỉ Đường Tới Tư Gia Nhà Gái</span>
+                <span>Chỉ Đường Tư Gia Nhà Gái</span>
               </a>
             </div>
 
@@ -2217,18 +2371,6 @@
             <div class="family-rep-quote">“Sự hiện diện của Quý vị là niềm vinh hạnh sâu sắc đối với gia đình chúng tôi!”</div>
           </div>
 
-        </div>
-
-        <!-- Khung Dress Code Tone Pastel theo mẫu thiệp in -->
-        <div class="dresscode-card reveal-item reveal-up delay-4">
-          <div class="dresscode-title">DRESS CODE GỢI Ý &bull; TONE PASTEL</div>
-          <div class="dresscode-palette">
-            <div class="dresscode-swatch" style="background: #FFFFFF; border: 1.5px solid #dcd5c9;" title="Trắng kem"></div>
-            <div class="dresscode-swatch" style="background: #EFE5D8; border: 1.5px solid #dcd0c0;" title="Be ấm"></div>
-            <div class="dresscode-swatch" style="background: #CBD5C0; border: 1.5px solid #b2c0a5;" title="Xanh Sage"></div>
-            <div class="dresscode-swatch" style="background: #F7DFD4; border: 1.5px solid #e5c5b5;" title="Hồng Pastel"></div>
-          </div>
-          <div class="dresscode-desc">“Sự hiện diện của bạn là niềm hạnh phúc lớn nhất của vợ chồng mình!”</div>
         </div>
 
         <!-- Các nút bấm thao tác -->
@@ -2379,29 +2521,6 @@
     </section>
 
 
-    <!-- Sổ Lưu Bút Online (Gửi Lời Chúc Mừng) -->
-    <section class="wishes-section">
-      <div class="section-tag reveal-item reveal-up">Lời Chúc Tốt Đẹp</div>
-      <h2 class="card-main-title reveal-item reveal-zoom delay-1" style="font-size: 32px;">Sổ Lưu Bút</h2>
-      
-      <div class="wish-form-card reveal-item reveal-up delay-2">
-        <form id="wish-form" name="wishes" method="POST" data-netlify="true" netlify>
-          <input type="hidden" name="form-name" value="wishes" />
-          <div class="form-group">
-            <label for="wish-name">Tên của bạn:</label>
-            <input type="text" id="wish-name" name="name" class="form-control" placeholder="Nhập tên của bạn..." required />
-          </div>
-          <div class="form-group">
-            <label for="wish-message">Lời chúc gửi tới Cô Dâu &amp; Chú Rể:</label>
-            <textarea id="wish-message" name="message" class="form-control" placeholder="Gửi những lời chúc tốt đẹp nhất..." required></textarea>
-          </div>
-          <button type="submit" class="btn-submit-wish">Gửi Lời Chúc Yêu Thương ❤️</button>
-        </form>
-      </div>
-
-      <div class="wishes-list" id="wishes-list"></div>
-    </section>
-
     <!-- Xác nhận tham dự (RSVP) -->
     <section class="rsvp-section">
       <div class="section-tag reveal-item reveal-up">Phản Hồi Tham Dự</div>
@@ -2465,7 +2584,7 @@
       <p class="footer-desc reveal-item reveal-up delay-3">
         Sự hiện diện và lời chúc phúc của các bạn là món quà vô giá và niềm vinh hạnh lớn nhất cho vợ chồng chúng mình!
       </p>
-      <div class="footer-signature reveal-item reveal-up delay-4">VĂN SANG &amp; HỒNG NGỌC</div>
+      <div class="footer-signature reveal-item reveal-up delay-4">HỒNG NGỌC &amp; VŨ SANG</div>
     </footer>
 
   
@@ -2476,7 +2595,7 @@
       
       <div class="gift-modal-header">
         <div class="gift-modal-icon" id="gift-modal-icon">🎁</div>
-        <h3 class="gift-modal-title" id="gift-modal-title">Mừng Cưới Đến Văn Sang</h3>
+        <h3 class="gift-modal-title" id="gift-modal-title">Mừng Cưới Đến Vũ Sang</h3>
         <div class="gift-modal-subtitle" id="gift-modal-subtitle">Gia Đình Nhà Trai</div>
       </div>
 
@@ -2578,11 +2697,11 @@
   <script>
     const WEDDING_CONFIG = {
       groom: {
-        fullName: "Vũ Văn Sang",
+        fullName: "Vũ Sang",
         shortName: "Vũ Sang",
         father: "Vũ Văn Tùng",
         mother: "Lại Thị Phượng",
-        address: "Xóm 6 Phúc Thắng, Xã Rạng Đông, H. Nghĩa Hưng, T. Ninh Bình",
+        address: "Xóm 2 Phúc Thắng, Xã Rạng Đông, Tỉnh Ninh Bình",
         phone: "0337429431",
         avatar: "images/NTD07810.jpg",
         avatarFallback: "https://lh3.googleusercontent.com/d/1wqVSMSgOSMNuvcaBRvY4ZyQBpH_RFyk4=w800",
@@ -2595,11 +2714,11 @@
       },
 
       bride: {
-        fullName: "Lưu Thị Hồng Ngọc",
+        fullName: "Hồng Ngọc",
         shortName: "Hồng Ngọc",
         father: "Lưu Mạnh Thường",
         mother: "Ngô Thị Thơm",
-        address: "Khu 6 Hương Xạ, Xã Yên Kỳ, Huyện Hạ Hòa, T. Phú Thọ",
+        address: "Khu 6, Xã Yên Kỳ, Tỉnh Phú Thọ",
         phone: "0962262270",
         avatar: "images/NTD07890.jpg",
         avatarFallback: "https://lh3.googleusercontent.com/d/1pz0qjlUBmDudsFGDVCy4CS13uYK1nLPR=w800",
@@ -2640,25 +2759,30 @@
         sideLabel: "Nhà Gái",
         invitationType: "Thiệp Mời Vu Quy & Tiệc Mừng",
         title: "Hồng Ngọc & Vũ Sang — Lễ Vu Quy & Tiệc Mừng",
-        subTitle: "Tới dự bữa cơm thân mật chung vui cùng gia đình chúng tôi mừng ngày thành hôn của con gái!",
+        subTitle: "Tới dự bữa cơm thân mật chung vui cùng gia đình chúng tôi mừng ngày thành hôn!",
         // Tiệc cưới Thứ Bảy 19/12/2026 tại Nhà Hàng Sơn Tám
         solarDate: "2026-12-19T10:00:00", 
         solarDateText: "Thứ Bảy, 19 . 12 . 2026",
-        lunarDateText: "Nhằm ngày 11/11 năm Bính Ngọ",
+        lunarDateText: "(Nhằm ngày 11 tháng 11 năm Bính Ngọ)",
         timeText: "Thứ Bảy, 19 . 12 . 2026",
         locationName: "Nhà Hàng Sơn Tám",
         hallName: "Tiệc Mừng Vu Quy",
-        address: "Khu 6, Xã Yên Kỳ, Huyện Hạ Hòa, Tỉnh Phú Thọ",
-        mapUrl: "https://www.google.com/maps/search/?api=1&query=Nh%C3%A0+h%C3%A0ng+S%C6%A1n+T%C3%A1m+Khu+6+Y%C3%AAn+K%E1%BB%B3+H%E1%BA%A1+H%C3%B2a+Ph%C3%BA+Th%E1%BB%8D",
+        address: "Khu 6, Xã Yên Kỳ, Tỉnh Phú Thọ",
+        mapUrl: "https://www.google.com/maps/search/?api=1&query=Nh%C3%A0+h%C3%A0ng+S%C6%A1n+T%C3%A1m%2C+Khu+6%2C+X%C3%A3+Y%C3%AAn+K%E1%BB%B3%2C+T%E1%BB%89nh+Ph%C3%BA+Th%E1%BB%8D",
         ceremony: {
           title: "Lễ Vu Quy (Nghi thức Xuất Giá)",
           timeText: "12 Giờ 00",
           solarDateText: "Chủ Nhật, 20 . 12 . 2026",
           lunarDateText: "Nhằm ngày 12/11 năm Bính Ngọ",
           locationName: "Tư Gia Nhà Gái",
-          address: "Khu 6 Hương Xạ, Xã Yên Kỳ, Huyện Hạ Hòa, T. Phú Thọ",
-          mapUrl: "https://www.google.com/maps/search/?api=1&query=Khu+6+H%C6%B0%C6%A1ng+X%E1%BA%A1+Y%C3%AAn+K%E1%BB%B3+H%E1%BA%A1+H%C3%B2a+Ph%C3%BA+Th%E1%BB%8D"
-        }
+          address: "Khu 6, Xã Yên Kỳ, Tỉnh Phú Thọ",
+          mapUrl: "https://www.google.com/maps/search/?api=1&query=Khu+6%2C+X%C3%A3+Y%C3%AAn+K%E1%BB%B3%2C+T%E1%BB%89nh+Ph%C3%BA+Th%E1%BB%8D"
+        },
+        timeline: [
+          { time: "Thứ Bảy · 19.12", title: "Tiệc Cưới & Bữa Cơm Thân Mật", desc: "Đón tiếp họ hàng, anh em bạn bè thân thiết tới dự tiệc chung vui tại Nhà Hàng Sơn Tám (Khu 6, Xã Yên Kỳ, Tỉnh Phú Thọ)" },
+          { time: "11:00 · 20.12", title: "Đón Tiếp Quan Khách & Hai Họ", desc: "Đón tiếp gia đình hai họ và khách quý tới dự nghi thức xuất giá tại Tư Gia Nhà Gái" },
+          { time: "12:00 · 20.12", title: "Lễ Vu Quy & Nghi Thức Xuất Giá", desc: "Nghi lễ gia tiên thiêng liêng, dâng trà chúc phúc và tiễn cô dâu về nhà chồng" }
+        ]
       },
 
       gallery: [
@@ -2699,7 +2823,6 @@
     safeRun(initAudioPlayer, "initAudioPlayer");
     safeRun(initEnvelopeInteraction, "initEnvelopeInteraction");
     safeRun(initTactfulGiftModal, "initTactfulGiftModal");
-    safeRun(initGuestbook, "initGuestbook");
     safeRun(initRSVP, "initRSVP");
     safeRun(initShareModal, "initShareModal");
     safeRun(initPetalsCanvas, "initPetalsCanvas");
@@ -2715,7 +2838,7 @@
       const openShareBtn = document.getElementById("btn-open-share");
       if (guestParam) {
         currentGuestName = guestParam.trim();
-        document.title = `Thiệp Cưới Online: Văn Sang & Hồng Ngọc kính mời ${currentGuestName}`;
+        document.title = `Thiệp Mời Vu Quy: Hồng Ngọc & Vũ Sang kính mời ${currentGuestName}`;
         // Khi gửi link cho khách, ẩn hoàn toàn nút tạo link để khách không thấy
         if (openShareBtn) {
           openShareBtn.style.display = "none";
@@ -2802,21 +2925,11 @@
 
       const calBtn = document.getElementById("btn-add-calendar");
       if (calBtn) {
-        const startIso = cfg.event.solarDate.replace(/-|:|\.\d\d\d/g, "");
-        const calUrl = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent("Tiệc Cưới: " + cfg.groom.shortName + " & " + cfg.bride.shortName)}&dates=${startIso}/${startIso}&details=${encodeURIComponent("Trân trọng kính mời " + currentGuestName + " tới chung vui cùng gia đình chúng mình!")}&location=${encodeURIComponent(cfg.event.locationName + ", " + cfg.event.address)}`;
+        const startIso = cfg.event.solarDate.slice(0, 19).replace(/[-:]/g, "");
+        const endHour = String(Math.min(23, Number(startIso.slice(9, 11)) + 2)).padStart(2, "0");
+        const endIso = startIso.slice(0, 9) + endHour + startIso.slice(11);
+        const calUrl = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent("Tiệc Cưới: " + cfg.groom.shortName + " & " + cfg.bride.shortName)}&dates=${startIso}/${endIso}&ctz=Asia%2FHo_Chi_Minh&details=${encodeURIComponent("Trân trọng kính mời " + currentGuestName + " tới chung vui cùng gia đình chúng mình!")}&location=${encodeURIComponent(cfg.event.locationName + ", " + cfg.event.address)}`;
         calBtn.href = calUrl;
-      }
-
-      const timelineContainer = document.getElementById("timeline-list");
-      if (timelineContainer && cfg.event.timeline) {
-        timelineContainer.innerHTML = cfg.event.timeline.map((item, idx) => `
-          <div class="timeline-item reveal-item reveal-left delay-${(idx % 4) + 1}">
-            <div class="timeline-dot"></div>
-            <div class="timeline-time">${item.time}</div>
-            <div class="timeline-title">${item.title}</div>
-            <div class="timeline-desc">${item.desc}</div>
-          </div>
-        `).join("");
       }
 
       const galleryContainer = document.getElementById("gallery-grid");
@@ -3166,66 +3279,6 @@
 
 
     
-    function initGuestbook() {
-      const form = document.getElementById("wish-form");
-      const listEl = document.getElementById("wishes-list");
-
-      let wishes = JSON.parse(localStorage.getItem("wedding_wishes") || "null");
-      if (!wishes || !wishes.length) {
-        wishes = INITIAL_WISHES;
-        localStorage.setItem("wedding_wishes", JSON.stringify(wishes));
-      }
-
-      function renderWishes() {
-        if (!listEl) return;
-        listEl.innerHTML = wishes.map((w, idx) => `
-          <div class="wish-item reveal-item reveal-up delay-${(idx % 3) + 1}">
-            <div class="wish-item-header">
-              <span class="wish-sender-name">${escapeHtml(w.name)}</span>
-              <span class="wish-time">${w.time}</span>
-            </div>
-            <div class="wish-content">${escapeHtml(w.message)}</div>
-          </div>
-        `).join("");
-      }
-
-      renderWishes();
-
-      if (form) {
-        form.addEventListener("submit", (e) => {
-          e.preventDefault();
-          const nameInput = document.getElementById("wish-name");
-          const msgInput = document.getElementById("wish-message");
-
-          const name = nameInput.value.trim() || "Người bạn giấu tên";
-          const message = msgInput.value.trim();
-
-          if (!message) {
-            showToast("Vui lòng nhập lời chúc nhé!");
-            return;
-          }
-
-          // Gửi dữ liệu tới Netlify Forms để lưu vào hệ thống
-          try {
-            const formData = new FormData(form);
-            fetch("/", {
-              method: "POST",
-              headers: { "Content-Type": "application/x-www-form-urlencoded" },
-              body: new URLSearchParams(formData).toString()
-            }).catch(err => console.log("Netlify Form wish submit:", err));
-          } catch (e) {
-            console.log(e);
-          }
-
-          wishes.unshift({ name, time: "Vừa xong", message });
-          localStorage.setItem("wedding_wishes", JSON.stringify(wishes));
-          renderWishes();
-          msgInput.value = "";
-          showToast("Cảm ơn bạn đã gửi lời chúc yêu thương!");
-        });
-      }
-    }
-
     function initRSVP() {
       const form = document.getElementById("rsvp-form");
       const successBox = document.getElementById("rsvp-success-box");
@@ -3342,7 +3395,7 @@
       if (copyZaloBtn) {
         copyZaloBtn.addEventListener("click", () => {
           const { fullName, shareUrl } = updateLink();
-          const zaloMsg = `Thân gửi ${fullName}, Hồng Ngọc & Văn Sang xin gửi thiệp mời Vu Quy online mời bạn tới chung vui cùng gia đình chúng mình tại Phú Thọ nhé: ${shareUrl} . Rất mong được đón tiếp bạn!`;
+          const zaloMsg = `Thân gửi ${fullName}, Hồng Ngọc & Vũ Sang xin gửi thiệp mời Vu Quy online mời bạn tới chung vui cùng gia đình chúng mình tại Phú Thọ nhé: ${shareUrl} . Rất mong được đón tiếp bạn!`;
           navigator.clipboard.writeText(zaloMsg).then(() => {
             showToast(`Đã copy tin nhắn Zalo cho "${fullName}"!`);
           });
