@@ -377,7 +377,7 @@ Gia đình Bác Hùng"></textarea>
 
     function getGuestLink(name) {
       const targetFile = currentTargetSide === "bride" ? "nha-gai.html" : "index.html";
-      const currentUrl = window.location.href.split("?")[0].replace("danh-sach-khach.html", targetFile);
+      const currentUrl = new URL(targetFile, window.location.href).href;
       return `${currentUrl}?to=${encodeURIComponent(name)}`;
     }
 

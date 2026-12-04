@@ -617,10 +617,11 @@
 
     /* Gallery */
     .gallery-section { padding: 58px 26px; background: #fbfaf8; }
-    .gallery-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; margin-top: 30px; }
+    .gallery-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 24px; }
+    @media (max-width: 600px) { .gallery-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; } }
     .gallery-item {
       position: relative; border-radius: var(--radius-sm); overflow: hidden; box-shadow: var(--shadow-card);
-      aspect-ratio: 3 / 4; cursor: pointer; border: 1px solid var(--gold-border);
+      aspect-ratio: 2 / 3; cursor: zoom-in; border: 1px solid var(--crimson-border);
     }
     .gallery-item img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s ease; }
     .gallery-item:hover img { transform: scale(1.08); }
@@ -2356,6 +2357,30 @@
           </a>
         </div>
 
+      </div>
+    </section>
+
+    <section class="gallery-section" aria-labelledby="album-title">
+      <h2 class="card-main-title" id="album-title">Album ảnh cưới</h2>
+      <div class="gallery-grid">
+        <a class="gallery-item" href="images/NTD07045.jpg" target="_blank" rel="noopener">
+          <img src="images/NTD07045.jpg" alt="Sang và Ngọc mặc áo dài trắng, nhìn nhau trước bức tranh tứ quý" loading="lazy" decoding="async">
+        </a>
+        <a class="gallery-item" href="images/NTD07938.jpg" target="_blank" rel="noopener">
+          <img src="images/NTD07938.jpg" alt="Sang và Ngọc giữa những cụm hoa khô trên nền trắng" loading="lazy" decoding="async">
+        </a>
+        <a class="gallery-item" href="images/NTD08288.jpg" target="_blank" rel="noopener">
+          <img src="images/NTD08288.jpg" alt="Sang nâng khăn voan của Ngọc dưới ánh đèn vàng" loading="lazy" decoding="async">
+        </a>
+        <a class="gallery-item" href="images/NTD08356.jpg" target="_blank" rel="noopener">
+          <img src="images/NTD08356.jpg" alt="Sang mặc vest xám bên Ngọc cầm bó hoa trắng" loading="lazy" decoding="async">
+        </a>
+        <a class="gallery-item" href="images/NTD08533.jpg" target="_blank" rel="noopener">
+          <img src="images/NTD08533.jpg" alt="Sang và Ngọc cùng nghiêng người và vẫy tay" loading="lazy" decoding="async">
+        </a>
+        <a class="gallery-item" href="images/NTD08850.jpg" target="_blank" rel="noopener">
+          <img src="images/NTD08850.jpg" alt="Sang và Ngọc bên bàn tiệc trước phông nhung đỏ" loading="lazy" decoding="async">
+        </a>
       </div>
     </section>
 
