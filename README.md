@@ -63,9 +63,10 @@ const WEDDING_CONFIG = {
     address: "Xóm 6 Phúc Thắng, Xã Rạng Đông, Tỉnh Ninh Bình"
   },
 
-  // 3. Tiệc cưới Nhà Gái (Phú Thọ):
+  // Nhà gái: tiệc thân mật lúc 16:00 ngày 19/12/2026 tại Nhà hàng Sơn Tám.
+  // Lễ Vu Quy sáng hôm sau tại tư gia:
   eventBride: {
-    timeText: "Vào lúc: 07:30",
+    timeText: "Vào lúc: 06:00",
     solarDateText: "Chủ Nhật, 20 . 12 . 2026",
     locationName: "Tư gia Nhà Gái",
     address: "Khu 6 Hương Xa, Xã Yên Kỳ, Tỉnh Phú Thọ"
