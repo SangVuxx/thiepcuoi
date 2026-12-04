@@ -171,9 +171,10 @@
       margin-top: 10px; background: rgba(255, 255, 255, 0.95); color: var(--crimson-royal);
       padding: 8px 22px; border-radius: var(--radius-pill); font-size: 13px;
       box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4); border: 1px solid var(--gold-primary);
-      display: flex; align-items: center; gap: 6px; max-width: 290px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+      display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 2px 6px;
+      max-width: min(290px, 90vw); text-align: center;
     }
-    .seal-guest-pill strong { font-family: var(--font-editorial); font-size: 18px; color: var(--crimson-royal); }
+    .seal-guest-pill strong { min-width: 0; max-width: 100%; overflow-wrap: anywhere; line-height: 1.3; font-family: var(--font-editorial); font-size: 18px; color: var(--crimson-royal); }
 
     /* =========================================================
        NỘI DUNG CHÍNH (MAIN WRAPPER)
@@ -822,7 +823,7 @@
       .songhy-badge { width: 82px; height: 82px; }
       .songhy-character { font-size: 42px; }
       .seal-tap-hint { font-size: 10px; padding: 5px 14px; letter-spacing: 1.5px; white-space: nowrap; display: inline-block; }
-      .seal-guest-pill { max-width: 280px; font-size: 12px; padding: 6px 16px; white-space: nowrap; }
+      .seal-guest-pill { max-width: min(280px, 90vw); font-size: 12px; padding: 6px 16px; }
       .toast-notice { top: 16px; font-size: 12px; padding: 8px 16px; white-space: nowrap; max-width: 92vw; }
       .hero-names { font-size: 38px; line-height: 1.25; }
       .hero-names .name-divider { font-size: 22px; margin: 4px 0; }
