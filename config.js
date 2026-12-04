@@ -49,7 +49,7 @@ const WEDDING_CONFIG = {
 
   // 4. Lời trích dẫn / Lời mời từ thiệp in
   quote: {
-    content: "Thân mời anh em, bạn bè và các em tới chung vui và chia sẻ khoảnh khắc ý nghĩa này cùng vợ chồng mình!",
+    content: "Thân mời anh chị em và bạn bè tới chung vui và chia sẻ khoảnh khắc ý nghĩa này cùng vợ chồng mình!",
     author: "Vũ Sang & Hồng Ngọc",
     subContent: "Sự hiện diện của bạn là niềm hạnh phúc lớn nhất của vợ chồng mình!"
   },
@@ -72,7 +72,7 @@ const WEDDING_CONFIG = {
     sideLabel: "Nhà Trai",
     invitationType: "Thiệp Mời Thành Hôn",
     title: "Tiệc Cưới Tư Gia Nhà Trai",
-    subTitle: "Thân mời anh em, bạn bè và các em tới chung vui và chia sẻ khoảnh khắc ý nghĩa này cùng vợ chồng mình!",
+    subTitle: "Thân mời anh chị em và bạn bè tới chung vui và chia sẻ khoảnh khắc ý nghĩa này cùng vợ chồng mình!",
     // Mốc thời gian bắt đầu đón khách: 08:00 sáng Chủ Nhật 20/12/2026
     solarDate: "2026-12-20T08:00:00", 
     solarDateText: "Chủ Nhật, 20 . 12 . 2026",
