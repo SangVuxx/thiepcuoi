@@ -107,15 +107,15 @@ const WEDDING_CONFIG = {
     address: "Khu 6, Xã Yên Kỳ, Tỉnh Phú Thọ",
     mapUrl: "https://www.google.com/maps/search/?api=1&query=Nh%C3%A0+h%C3%A0ng+S%C6%A1n+T%C3%A1m%2C+Khu+6%2C+X%C3%A3+Y%C3%AAn+K%E1%BB%B3%2C+T%E1%BB%89nh+Ph%C3%BA+Th%E1%BB%8D",
     ceremony: {
-      title: "Lễ Vu Quy (Nghi thức Xuất Giá)",
+      title: "Lễ Vu Quy",
       timeText: "06:00 (6 giờ sáng)",
       solarDateText: "Chủ Nhật, 20 . 12 . 2026",
       lunarDateText: "Nhằm ngày 12/11 năm Bính Ngọ",
       locationName: "Tư gia Nhà Gái",
       address: "Khu 6, Xã Yên Kỳ, Tỉnh Phú Thọ",
-      mapUrl: "https://www.google.com/maps/search/?api=1&query=Khu+6%2C+X%C3%A3+Y%C3%AAn+K%E1%BB%B3%2C+T%E1%BB%89nh+Ph%C3%BA+Th%E1%BB%8D"
+      mapUrl: "https://maps.app.goo.gl/KbJVLnE1N3Z9XpPT7"
     },
-    representative: "Đại diện gia đình: Ông bà Lưu Mạnh Thường & Ngô Thị Thơm kính báo",
+    representative: "Đại diện gia đình: Ông bà Lưu Mạnh Thường & Ngô Thị Thơm",
     subQuote: "Sự hiện diện của Quý vị là niềm vinh hạnh sâu sắc đối với gia đình chúng tôi!"
   },
 

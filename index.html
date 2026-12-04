@@ -634,6 +634,8 @@
 
     /* Hộp Mừng Cưới */
     .gift-section { padding: 58px 26px; background: var(--pure-white); }
+
+    .gift-section .section-tag { color: var(--crimson-royal); }
     .gift-tabs { display: flex; justify-content: center; gap: 14px; margin-top: 30px; margin-bottom: 30px; }
     .gift-tab-btn {
       padding: 12px 28px; border-radius: var(--radius-pill); border: 1.5px solid var(--crimson-royal);
@@ -649,7 +651,7 @@
     }
     .qr-code-wrapper {
       background: var(--pure-white); padding: 14px; border-radius: var(--radius-sm); display: inline-block;
-      margin-bottom: 20px; box-shadow: 0 4px 18px rgba(0, 0, 0, 0.08); border: 1px solid var(--gold-border);
+      margin-bottom: 20px; box-shadow: 0 4px 18px rgba(0, 0, 0, 0.08); border: 1px solid var(--crimson-border);
     }
     .qr-code-wrapper img { width: 205px; height: 205px; display: block; }
     .bank-info-row { margin-bottom: 9px; font-size: 14px; }
@@ -657,12 +659,12 @@
     .bank-info-val { font-weight: 600; color: var(--text-dark); }
     .bank-acc-number { font-family: var(--font-title); font-size: 20px; font-weight: 700; color: var(--crimson-royal); letter-spacing: 1.5px; }
     .btn-copy-stk {
-      margin-top: 16px; width: 100%; padding: 13px; background: linear-gradient(135deg, var(--gold-primary) 0%, var(--gold-dark) 100%);
+      margin-top: 16px; width: 100%; padding: 13px; background: linear-gradient(135deg, var(--crimson-royal) 0%, var(--crimson-deep) 100%);
       color: #fff; border: none; border-radius: var(--radius-pill); font-size: 13.5px; font-weight: 600;
       cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 8px; transition: all 0.3s ease;
-      box-shadow: 0 4px 15px rgba(203, 161, 77, 0.35);
+      box-shadow: 0 4px 15px rgba(104, 13, 25, 0.35);
     }
-    .btn-copy-stk:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(203, 161, 77, 0.5); }
+    .btn-copy-stk:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(104, 13, 25, 0.5); }
 
     /* Sổ lưu bút */
     .wishes-section { padding: 58px 26px; background: #fbfaf8; }
@@ -915,9 +917,9 @@
       width: 100%;
       padding: 14px 24px;
       border-radius: var(--radius-pill);
-      background: linear-gradient(135deg, #2b432e 0%, #1a2b1d 100%); /* Tone xanh rêu trầm quý phái theo ảnh mẫu */
-      color: #ffffff;
-      border: 1px solid rgba(255, 255, 255, 0.3);
+      background: linear-gradient(135deg, var(--crimson-royal) 0%, var(--crimson-deep) 100%);
+      color: var(--pure-white);
+      border: 1px solid var(--crimson-deep);
       font-family: var(--font-title);
       font-size: 13.5px;
       letter-spacing: 1.8px;
@@ -925,7 +927,7 @@
       text-transform: uppercase;
       cursor: pointer;
       transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
-      box-shadow: 0 6px 18px rgba(26, 43, 29, 0.32);
+      box-shadow: 0 6px 18px rgba(104, 13, 25, 0.32);
       display: inline-flex;
       align-items: center;
       justify-content: center;
@@ -934,13 +936,22 @@
 
     .btn-tactful-gift:hover {
       transform: translateY(-2.5px);
-      background: linear-gradient(135deg, #36533a 0%, #152217 100%);
-      box-shadow: 0 10px 24px rgba(26, 43, 29, 0.45);
-      border-color: rgba(255, 230, 160, 0.6);
+      background: linear-gradient(135deg, var(--crimson-vivid) 0%, var(--crimson-deep) 100%);
+      box-shadow: 0 10px 24px rgba(104, 13, 25, 0.45);
+      border-color: var(--crimson-royal);
     }
 
     .btn-tactful-gift.btn-gift-bride {
-      background: linear-gradient(135deg, #253d29 0%, #17261a 100%);
+      background: var(--pure-white);
+      color: var(--crimson-royal);
+      border-color: var(--crimson-royal);
+    }
+
+    .btn-tactful-gift.btn-gift-bride:hover { background: var(--crimson-light); }
+
+    .btn-tactful-gift:focus-visible, .btn-copy-stk:focus-visible {
+      outline: 2px solid var(--crimson-royal);
+      outline-offset: 3px;
     }
 
     /* Modal Popup Chi Tiết Mừng Cưới */
@@ -1012,6 +1023,7 @@
     }
 
     .gift-modal-icon {
+      color: var(--crimson-royal);
       font-size: 32px;
       margin-bottom: 6px;
     }
@@ -1032,8 +1044,8 @@
     }
 
     .gift-modal-bank-box {
-      background: #faf8f5;
-      border: 1px solid var(--gold-border);
+      background: var(--pure-white);
+      border: 1px solid var(--crimson-border);
       border-radius: var(--radius-sm);
       padding: 14px 16px;
       text-align: left;
@@ -2360,37 +2372,37 @@
       <defs>
         <!-- Box Gradients -->
         <linearGradient id="boxFrontGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-          <stop offset="0%" stop-color="#fdf4e7" />
-          <stop offset="50%" stop-color="#edd9bf" />
-          <stop offset="100%" stop-color="#d9be9f" />
+          <stop offset="0%" stop-color="var(--pure-white)" />
+          <stop offset="50%" stop-color="var(--pearl-white)" />
+          <stop offset="100%" stop-color="#e2d7d9" />
         </linearGradient>
         <linearGradient id="boxSideGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-          <stop offset="0%" stop-color="#e8cdad" />
-          <stop offset="100%" stop-color="#b89874" />
+          <stop offset="0%" stop-color="#ece6e7" />
+          <stop offset="100%" stop-color="#c9babe" />
         </linearGradient>
         <linearGradient id="boxTopGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-          <stop offset="0%" stop-color="#fff8f0" />
-          <stop offset="100%" stop-color="#f5e6d3" />
+          <stop offset="0%" stop-color="var(--pure-white)" />
+          <stop offset="100%" stop-color="#f6f1f2" />
         </linearGradient>
 
-        <!-- Ribbon Green / Emerald Silk Gradient (as in user's image) -->
+        <!-- Crimson silk ribbon -->
         <linearGradient id="ribbonGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-          <stop offset="0%" stop-color="#46624a" />
-          <stop offset="40%" stop-color="#2d4530" />
-          <stop offset="80%" stop-color="#1d2e20" />
-          <stop offset="100%" stop-color="#152317" />
+          <stop offset="0%" stop-color="var(--crimson-vivid)" />
+          <stop offset="40%" stop-color="var(--crimson-royal)" />
+          <stop offset="80%" stop-color="var(--crimson-deep)" />
+          <stop offset="100%" stop-color="var(--crimson-velvet)" />
         </linearGradient>
         <linearGradient id="ribbonHighlight" x1="0%" y1="0%" x2="0%" y2="100%">
-          <stop offset="0%" stop-color="#6e8f73" />
-          <stop offset="100%" stop-color="#365039" />
+          <stop offset="0%" stop-color="#d96b7c" />
+          <stop offset="100%" stop-color="var(--crimson-royal)" />
         </linearGradient>
 
         <!-- Pearl Gradient -->
         <radialGradient id="pearlGrad" cx="35%" cy="30%" r="65%">
           <stop offset="0%" stop-color="#ffffff" />
-          <stop offset="35%" stop-color="#fcfbf9" />
-          <stop offset="70%" stop-color="#e8e2dc" />
-          <stop offset="100%" stop-color="#bfb5ab" />
+          <stop offset="35%" stop-color="#fffafa" />
+          <stop offset="70%" stop-color="#efe5e8" />
+          <stop offset="100%" stop-color="#c9bdc1" />
         </radialGradient>
         <radialGradient id="pearlSpecular" cx="30%" cy="25%" r="25%">
           <stop offset="0%" stop-color="rgba(255,255,255,0.95)" />
@@ -2399,7 +2411,7 @@
 
         <!-- Shadow filter -->
         <filter id="giftShadow" x="-30%" y="-30%" width="160%" height="160%">
-          <feDropShadow dx="0" dy="16" stdDeviation="14" flood-color="#1e3021" flood-opacity="0.18" />
+          <feDropShadow dx="0" dy="16" stdDeviation="14" flood-color="var(--crimson-deep)" flood-opacity="0.18" />
         </filter>
       </defs>
 
@@ -2431,11 +2443,11 @@
         <ellipse cx="0" cy="46" rx="55" ry="14" fill="rgba(0,0,0,0.2)" filter="blur(4px)"/>
 
         <!-- Box Body: Left face -->
-        <path d="M0,38 L-46,12 L-46,-32 L0,-6 Z" fill="url(#boxSideGrad)" stroke="#b89874" stroke-width="0.8"/>
+        <path d="M0,38 L-46,12 L-46,-32 L0,-6 Z" fill="url(#boxSideGrad)" stroke="#c9babe" stroke-width="0.8"/>
         <!-- Box Body: Right face -->
-        <path d="M0,38 L46,12 L46,-32 L0,-6 Z" fill="url(#boxFrontGrad)" stroke="#c2a482" stroke-width="0.8"/>
+        <path d="M0,38 L46,12 L46,-32 L0,-6 Z" fill="url(#boxFrontGrad)" stroke="#d8c9cd" stroke-width="0.8"/>
         <!-- Box Body: Top face -->
-        <path d="M0,-6 L-46,-32 L0,-58 L46,-32 Z" fill="url(#boxTopGrad)" stroke="#dfcaa7" stroke-width="0.8"/>
+        <path d="M0,-6 L-46,-32 L0,-58 L46,-32 Z" fill="url(#boxTopGrad)" stroke="#e3d9db" stroke-width="0.8"/>
 
         <!-- Box Lid Overhang -->
         <path d="M0,-2 L-50,-30 L0,-58 L50,-30 Z" fill="url(#boxTopGrad)"/>
@@ -2452,15 +2464,15 @@
 
         <!-- Lush Silk Bow On Top -->
         <!-- Left Loop -->
-        <path d="M-4,-48 C-25,-75 -48,-65 -35,-42 C-26,-26 -8,-44 -3,-46 Z" fill="url(#ribbonHighlight)" stroke="#1d2e20" stroke-width="0.8"/>
-        <path d="M-6,-48 C-18,-64 -34,-56 -26,-44 C-19,-33 -8,-44 -5,-47 Z" fill="#2d4530"/>
+        <path d="M-4,-48 C-25,-75 -48,-65 -35,-42 C-26,-26 -8,-44 -3,-46 Z" fill="url(#ribbonHighlight)" stroke="var(--crimson-deep)" stroke-width="0.8"/>
+        <path d="M-6,-48 C-18,-64 -34,-56 -26,-44 C-19,-33 -8,-44 -5,-47 Z" fill="var(--crimson-royal)"/>
         
         <!-- Right Loop -->
-        <path d="M4,-48 C25,-75 48,-65 35,-42 C26,-26 8,-44 3,-46 Z" fill="url(#ribbonHighlight)" stroke="#1d2e20" stroke-width="0.8"/>
-        <path d="M6,-48 C18,-64 34,-56 26,-44 C19,-33 8,-44 5,-47 Z" fill="#2d4530"/>
+        <path d="M4,-48 C25,-75 48,-65 35,-42 C26,-26 8,-44 3,-46 Z" fill="url(#ribbonHighlight)" stroke="var(--crimson-deep)" stroke-width="0.8"/>
+        <path d="M6,-48 C18,-64 34,-56 26,-44 C19,-33 8,-44 5,-47 Z" fill="var(--crimson-royal)"/>
 
         <!-- Center Knot -->
-        <ellipse cx="0" cy="-48" rx="7.5" ry="6.5" fill="url(#ribbonGrad)" stroke="#152317" stroke-width="0.8"/>
+        <ellipse cx="0" cy="-48" rx="7.5" ry="6.5" fill="url(#ribbonGrad)" stroke="var(--crimson-velvet)" stroke-width="0.8"/>
 
         <!-- Flowing Ribbon Tails -->
         <path d="M-4,-45 C-18,-35 -30,-20 -28,-4 C-32,-2 -22,-6 -14,-25 C-10,-33 -3,-41 -2,-44 Z" fill="url(#ribbonGrad)"/>
@@ -2554,7 +2566,7 @@
       <button type="button" id="gift-modal-close" class="gift-modal-close" aria-label="Đóng">&times;</button>
       
       <div class="gift-modal-header">
-        <div class="gift-modal-icon" id="gift-modal-icon">🎁</div>
+        <div class="gift-modal-icon" aria-hidden="true">♥</div>
         <h3 class="gift-modal-title" id="gift-modal-title">Mừng Cưới Đến Vũ Sang</h3>
         <div class="gift-modal-subtitle" id="gift-modal-subtitle">Gia Đình Nhà Trai</div>
       </div>
@@ -3116,7 +3128,6 @@
 
         const titleEl = document.getElementById("gift-modal-title");
         const subTitleEl = document.getElementById("gift-modal-subtitle");
-        const iconEl = document.getElementById("gift-modal-icon");
         const bankNameEl = document.getElementById("gift-modal-bank-name");
         const bankAccEl = document.getElementById("gift-modal-bank-acc");
         const bankOwnerEl = document.getElementById("gift-modal-bank-owner");
@@ -3124,7 +3135,6 @@
 
         if (titleEl) titleEl.textContent = `Mừng Cưới Đến ${info.shortName}`;
         if (subTitleEl) subTitleEl.textContent = side === "groom" ? "Tư gia Nhà Trai (Ninh Bình)" : "Tư gia Nhà Gái (Phú Thọ)";
-        if (iconEl) iconEl.textContent = side === "groom" ? "🎁" : "🌸";
         if (bankNameEl) bankNameEl.textContent = bank.bankName;
         if (bankAccEl) bankAccEl.textContent = bank.accountNumber;
         if (bankOwnerEl) bankOwnerEl.textContent = bank.accountName;
@@ -3181,7 +3191,6 @@
 
         const titleEl = document.getElementById("gift-modal-title");
         const subTitleEl = document.getElementById("gift-modal-subtitle");
-        const iconEl = document.getElementById("gift-modal-icon");
         const bankNameEl = document.getElementById("gift-modal-bank-name");
         const bankAccEl = document.getElementById("gift-modal-bank-acc");
         const bankOwnerEl = document.getElementById("gift-modal-bank-owner");
@@ -3189,7 +3198,6 @@
 
         if (titleEl) titleEl.textContent = `Mừng Cưới Đến ${info.shortName}`;
         if (subTitleEl) subTitleEl.textContent = side === "groom" ? "Tư gia Nhà Trai (Ninh Bình)" : "Tư gia Nhà Gái (Phú Thọ)";
-        if (iconEl) iconEl.textContent = side === "groom" ? "🎁" : "🌸";
         if (bankNameEl) bankNameEl.textContent = bank.bankName;
         if (bankAccEl) bankAccEl.textContent = bank.accountNumber;
         if (bankOwnerEl) bankOwnerEl.textContent = bank.accountName;

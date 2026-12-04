@@ -390,7 +390,6 @@ const bank = info.bank;
 
 const titleEl = document.getElementById("gift-modal-title");
 const subTitleEl = document.getElementById("gift-modal-subtitle");
-const iconEl = document.getElementById("gift-modal-icon");
 const bankNameEl = document.getElementById("gift-modal-bank-name");
 const bankAccEl = document.getElementById("gift-modal-bank-acc");
 const bankOwnerEl = document.getElementById("gift-modal-bank-owner");
@@ -398,7 +397,6 @@ const qrImg = document.getElementById("gift-modal-qr-img");
 
 if (titleEl) titleEl.textContent = `Mừng Cưới Đến ${info.shortName}`;
 if (subTitleEl) subTitleEl.textContent = side === "groom" ? "Tư gia Nhà Trai (Ninh Bình)" : "Tư gia Nhà Gái (Phú Thọ)";
-if (iconEl) iconEl.textContent = side === "groom" ? "🎁" : "🌸";
 if (bankNameEl) bankNameEl.textContent = bank.bankName;
 if (bankAccEl) bankAccEl.textContent = bank.accountNumber;
 if (bankOwnerEl) bankOwnerEl.textContent = bank.accountName;
