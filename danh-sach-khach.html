@@ -384,7 +384,7 @@ Gia đình Bác Hùng"></textarea>
     function formatMessage(name) {
       const tpl = msgTemplateInput.value;
       const link = getGuestLink(name);
-      return tpl.replace(/{Tên}/g, name).replace(/{Link}/g, link);
+      return tpl.replace(/\{(Tên|Link)\}/g, (_, field) => field === "Tên" ? name : link);
     }
 
     function saveAndRender() {
@@ -467,7 +467,7 @@ Gia đình Bác Hùng"></textarea>
 
     window.copyMessage = function(name, id) {
       const msg = formatMessage(name);
-      navigator.clipboard.writeText(msg).then(() => {
+      copyInvitationMessage(msg, getGuestLink(name)).then(() => {
         // Tự động đánh dấu đã gửi
         const g = guests.find(x => x.id === id);
         if (g && !g.sent) {
@@ -475,7 +475,7 @@ Gia đình Bác Hùng"></textarea>
           saveAndRender();
         }
         showToast(`Đã copy tin nhắn Zalo cho "${name}"! Giờ bạn chỉ cần dán vào khung chat Zalo/Messenger.`);
-      });
+      }).catch(() => showToast("Trình duyệt chưa cho phép sao chép lời mời."));
     };
 
     function showToast(msg) {
@@ -485,6 +485,26 @@ Gia đình Bác Hùng"></textarea>
       setTimeout(() => {
         toast.classList.remove("show");
       }, 3000);
+    }
+
+    async function copyInvitationMessage(message, url) {
+      const label = "Thiệp hồng trao tay";
+      const parts = message.split(url);
+      const plainText = parts.join(label + ": " + url);
+      if (window.ClipboardItem && navigator.clipboard?.write) {
+        const link = '<a href="' + escapeHtml(url) + '">' + label + '</a>';
+        const html = parts.map(part => escapeHtml(part).replace(/\r\n|\r|\n/g, "<br>")).join(link);
+        try {
+          await navigator.clipboard.write([new ClipboardItem({
+            "text/plain": new Blob([plainText], { type: "text/plain" }),
+            "text/html": new Blob([html], { type: "text/html" })
+          })]);
+          return;
+        } catch {
+          // Some browsers allow plain text only.
+        }
+      }
+      await navigator.clipboard.writeText(plainText);
     }
 
     function escapeHtml(str) {

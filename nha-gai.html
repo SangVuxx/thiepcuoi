@@ -510,6 +510,7 @@
       box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4); position: relative; border: 1px solid var(--crimson-border);
     }
     .share-modal-close { position: absolute; top: 16px; right: 20px; font-size: 26px; cursor: pointer; color: var(--text-muted); }
+    .share-result-link a { color: inherit; }
     .share-result-link { background: #fdf8f9; padding: 12px 14px; border-radius: var(--radius-sm); font-size: 12.5px; word-break: break-all; border: 1px dashed var(--crimson-royal); margin: 14px 0; color: var(--crimson-royal); }
 
     .btn-prefix {
@@ -3382,7 +3383,14 @@
 
         const currentUrl = window.location.href.split("?")[0].replace("danh-sach-khach.html", "nha-gai.html").replace("index.html", "nha-gai.html");
         const shareUrl = `${currentUrl}?to=${encodeURIComponent(fullName)}`;
-        if (linkBox) linkBox.textContent = shareUrl;
+        if (linkBox) {
+          const link = document.createElement("a");
+          link.href = shareUrl;
+          link.textContent = "Thiệp hồng trao tay";
+          link.target = "_blank";
+          link.rel = "noopener";
+          linkBox.replaceChildren(link);
+        }
         return { fullName, shareUrl };
       }
 
@@ -3404,9 +3412,9 @@
         copyZaloBtn.addEventListener("click", () => {
           const { fullName, shareUrl } = updateLink();
           const zaloMsg = `Thân gửi ${fullName}, Hồng Ngọc & Vũ Sang trân trọng mời bạn dự tiệc cưới thân mật lúc 16:00 ngày 19/12/2026 tại Nhà hàng Sơn Tám và lễ Vu Quy lúc 06:00 ngày 20/12/2026 tại tư gia nhà gái. Thiệp mời của bạn: ${shareUrl}`;
-          navigator.clipboard.writeText(zaloMsg).then(() => {
+          copyInvitationMessage(zaloMsg, shareUrl).then(() => {
             showToast(`Đã copy tin nhắn Zalo cho "${fullName}"!`);
-          });
+          }).catch(() => showToast("Trình duyệt chưa cho phép sao chép lời mời."));
         });
       }
     }
@@ -3523,6 +3531,26 @@
       });
 
       items.forEach(el => observer.observe(el));
+    }
+
+    async function copyInvitationMessage(message, url) {
+      const label = "Thiệp hồng trao tay";
+      const parts = message.split(url);
+      const plainText = parts.join(label + ": " + url);
+      if (window.ClipboardItem && navigator.clipboard?.write) {
+        const link = '<a href="' + escapeHtml(url) + '">' + label + '</a>';
+        const html = parts.map(part => escapeHtml(part).replace(/\r\n|\r|\n/g, "<br>")).join(link);
+        try {
+          await navigator.clipboard.write([new ClipboardItem({
+            "text/plain": new Blob([plainText], { type: "text/plain" }),
+            "text/html": new Blob([html], { type: "text/html" })
+          })]);
+          return;
+        } catch {
+          // Some browsers allow plain text only.
+        }
+      }
+      await navigator.clipboard.writeText(plainText);
     }
 
     function escapeHtml(str) {

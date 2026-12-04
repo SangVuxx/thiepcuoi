@@ -683,7 +683,14 @@ function initShareModal() {
 
     const currentUrl = window.location.href.split("?")[0].replace("danh-sach-khach.html", "index.html");
     const shareUrl = `${currentUrl}?to=${encodeURIComponent(fullName)}`;
-    if (linkBox) linkBox.textContent = shareUrl;
+    if (linkBox) {
+      const link = document.createElement("a");
+      link.href = shareUrl;
+      link.textContent = "Thiệp hồng trao tay";
+      link.target = "_blank";
+      link.rel = "noopener";
+      linkBox.replaceChildren(link);
+    }
     return { fullName, shareUrl };
   }
 
@@ -706,10 +713,10 @@ function initShareModal() {
   if (copyZaloBtn) {
     copyZaloBtn.addEventListener("click", () => {
       const { fullName, shareUrl } = updateLink();
-      const zaloMsg = `Thân gửi ${fullName}, chúng mình xin gửi thiệp cưới online mời bạn tới chung vui cùng gia đình chúng mình nhé: ${shareUrl} . Rất mong được đón tiếp bạn!`;
-      navigator.clipboard.writeText(zaloMsg).then(() => {
+      const zaloMsg = `Thân gửi ${fullName}, chúng mình xin gửi thiệp cưới online mời bạn tới chung vui cùng gia đình chúng mình nhé: ${shareUrl}. Rất mong được đón tiếp bạn!`;
+      copyInvitationMessage(zaloMsg, shareUrl).then(() => {
         showToast(`Đã copy tin nhắn Zalo cho "${fullName}"!`);
-      });
+      }).catch(() => showToast("Trình duyệt chưa cho phép sao chép lời mời."));
     });
   }
 }
@@ -829,6 +836,26 @@ function initScrollReveal() {
   });
 
   items.forEach(el => observer.observe(el));
+}
+
+async function copyInvitationMessage(message, url) {
+  const label = "Thiệp hồng trao tay";
+  const parts = message.split(url);
+  const plainText = parts.join(label + ": " + url);
+  if (window.ClipboardItem && navigator.clipboard?.write) {
+    const link = '<a href="' + escapeHtml(url) + '">' + label + '</a>';
+    const html = parts.map(part => escapeHtml(part).replace(/\r\n|\r|\n/g, "<br>")).join(link);
+    try {
+      await navigator.clipboard.write([new ClipboardItem({
+        "text/plain": new Blob([plainText], { type: "text/plain" }),
+        "text/html": new Blob([html], { type: "text/html" })
+      })]);
+      return;
+    } catch {
+      // Some browsers allow plain text only.
+    }
+  }
+  await navigator.clipboard.writeText(plainText);
 }
 
 function escapeHtml(str) {
