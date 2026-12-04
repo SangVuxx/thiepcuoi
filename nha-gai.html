@@ -2545,6 +2545,7 @@
       <div class="rsvp-card reveal-item reveal-up delay-3">
         <form id="rsvp-form" name="rsvp" method="POST" data-netlify="true" netlify>
           <input type="hidden" name="form-name" value="rsvp" />
+          <input type="hidden" name="invitation_side" value="Nhà Gái" />
           <div class="form-group">
             <label for="rsvp-name">Tên của bạn:</label>
             <input type="text" id="rsvp-name" name="name" class="form-control" placeholder="Họ và tên của bạn" required />
@@ -2666,6 +2667,9 @@
           <button type="button" class="btn-prefix" data-prefix="Anh ">Anh</button>
           <button type="button" class="btn-prefix" data-prefix="Chị ">Chị</button>
           <button type="button" class="btn-prefix" data-prefix="Em ">Em</button>
+          <button type="button" class="btn-prefix" data-prefix="Chú ">Chú</button>
+          <button type="button" class="btn-prefix" data-prefix="Cô ">Cô</button>
+          <button type="button" class="btn-prefix" data-prefix="Bác ">Bác</button>
           <button type="button" class="btn-prefix" data-prefix="Gia đình ">Gia đình</button>
           <button type="button" class="btn-prefix" data-prefix="Vợ chồng bạn ">Vợ chồng bạn</button>
         </div>
@@ -2709,6 +2713,9 @@
        ========================================================= -->
   <script>
     const WEDDING_CONFIG = {
+      // Dán link Web App Google Apps Script (.../exec) vào đây để tự động lưu danh sách RSVP về Google Sheets
+      rsvpWebhookUrl: "https://script.google.com/macros/s/AKfycbwxIFRPnmP2ShfEd56eklIlbW832m4_iyY9ZJLtB4VHcT37TY-MaeFa0k7LZ60U7VPZ7w/exec",
+
       groom: {
         fullName: "Vũ Sang",
         shortName: "Vũ Sang",
@@ -3293,49 +3300,91 @@
       const successBox = document.getElementById("rsvp-success-box");
       const successDesc = document.getElementById("rsvp-success-desc");
       const zaloBtn = document.getElementById("btn-zalo-rsvp-notify");
+      const submitBtn = document.getElementById("btn-submit-rsvp");
       if (!form) return;
 
-      form.addEventListener("submit", (e) => {
+      form.addEventListener("submit", async (e) => {
         e.preventDefault();
         const name = document.getElementById("rsvp-name").value.trim();
         const phone = document.getElementById("rsvp-phone").value.trim();
         const count = document.getElementById("rsvp-count").value;
         const status = document.querySelector('input[name="rsvp_status"]:checked')?.value || "Tham dự";
+        const sideLabel = (typeof WEDDING_CONFIG !== "undefined" && WEDDING_CONFIG?.event?.sideLabel) ? WEDDING_CONFIG.event.sideLabel : "Nhà Gái";
+        const urlParams = new URLSearchParams(window.location.search);
+        const rawGuestParam = (urlParams.get("to") || urlParams.get("u") || urlParams.get("name") || urlParams.get("guest") || "").trim();
 
-        // 1. Gửi dữ liệu tự động lên Netlify Forms (để Chú Rể vào web Netlify xem & tải Excel)
-        try {
-          const formData = new FormData(form);
-          fetch("/", {
-            method: "POST",
-            headers: { "Content-Type": "application/x-www-form-urlencoded" },
-            body: new URLSearchParams(formData).toString()
-          }).catch(err => console.log("Netlify RSVP submit:", err));
-        } catch (e) {
-          console.log(e);
+        const rsvpData = {
+          side: sideLabel,
+          name,
+          phone,
+          count,
+          status,
+          guestParam: rawGuestParam,
+          date: new Date().toISOString()
+        };
+
+        if (submitBtn) {
+          submitBtn.disabled = true;
+          submitBtn.textContent = "Đang gửi xác nhận...";
         }
 
-        // 2. Lưu vào trình duyệt
-        const rsvpData = { name, phone, count, status, date: new Date().toISOString() };
+        // 1. Gửi dữ liệu về Google Sheets (hoạt động trên cả chatgpt.site, Netlify, GitHub Pages)
+        const webhookUrl = (typeof WEDDING_CONFIG !== "undefined" && WEDDING_CONFIG.rsvpWebhookUrl) ? WEDDING_CONFIG.rsvpWebhookUrl.trim() : "";
+        if (webhookUrl) {
+          try {
+            await fetch(webhookUrl, {
+              method: "POST",
+              mode: "no-cors",
+              headers: { "Content-Type": "text/plain;charset=utf-8" },
+              body: JSON.stringify(rsvpData)
+            });
+          } catch (err) {
+            if (navigator.sendBeacon) {
+              navigator.sendBeacon(webhookUrl, new Blob([JSON.stringify(rsvpData)], { type: "text/plain;charset=utf-8" }));
+            }
+            console.log("Google Sheets RSVP submit:", err);
+          }
+        }
+
+        // 2. Gửi kèm lên Netlify Forms nếu đang chạy trên Netlify
+        if (window.location.hostname.endsWith("netlify.app")) {
+          try {
+            const formData = new FormData(form);
+            fetch("/", {
+              method: "POST",
+              headers: { "Content-Type": "application/x-www-form-urlencoded" },
+              body: new URLSearchParams(formData).toString()
+            }).catch(err => console.log("Netlify RSVP submit:", err));
+          } catch (err) {
+            console.log(err);
+          }
+        }
+
+        // 3. Lưu dự phòng vào trình duyệt
         const saved = JSON.parse(localStorage.getItem("wedding_rsvps") || "[]");
         saved.push(rsvpData);
         localStorage.setItem("wedding_rsvps", JSON.stringify(saved));
 
-        // 3. Hiển thị thông báo thành công và nút gửi Zalo trực tiếp đến Chú Rể (Văn Sang: 0337429431)
+        // 4. Hiển thị thông báo thành công và nút gửi Zalo trực tiếp đến Cô Dâu (Hồng Ngọc: 0962262270)
         showToast("Đã ghi nhận phản hồi! Rất hân hạnh được đón tiếp bạn.");
         
         if (successBox) {
           successBox.style.display = "block";
           const statusText = status === "Tham dự" ? `chắc chắn tham dự (${count} người)` : "rất tiếc không thể đến";
           if (successDesc) {
-            successDesc.innerHTML = `Đã ghi nhận: <strong>${escapeHtml(name)}</strong> - <span style="color:var(--crimson-royal); font-weight:600;">${statusText}</span>.`;
+            successDesc.innerHTML = `Đã ghi nhận (${sideLabel}): <strong>${escapeHtml(name)}</strong> - <span style="color:var(--crimson-royal); font-weight:600;">${statusText}</span>.`;
           }
           if (zaloBtn) {
-            const zaloText = encodeURIComponent(`Chào Hồng Ngọc, mình là ${name} (${phone || 'bạn'}). Mình vừa xác nhận trên thiệp cưới online: ${statusText} nhé!`);
+            const zaloText = encodeURIComponent(`Chào Hồng Ngọc, mình là ${name} (${phone || 'bạn'}). Mình vừa xác nhận trên thiệp cưới ${sideLabel}: ${statusText} nhé!`);
             zaloBtn.href = `https://zalo.me/0962262270?text=${zaloText}`;
           }
         }
 
         form.reset();
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          submitBtn.textContent = "Gửi Xác Nhận";
+        }
       });
     }
 
@@ -3386,7 +3435,7 @@
         if (linkBox) {
           const link = document.createElement("a");
           link.href = shareUrl;
-          link.textContent = "Thiệp hồng trao tay";
+          link.textContent = shareUrl;
           link.target = "_blank";
           link.rel = "noopener";
           linkBox.replaceChildren(link);
@@ -3411,8 +3460,9 @@
       if (copyZaloBtn) {
         copyZaloBtn.addEventListener("click", () => {
           const { fullName, shareUrl } = updateLink();
-          const zaloMsg = `Thân gửi ${fullName}, Hồng Ngọc & Vũ Sang trân trọng mời bạn dự tiệc cưới thân mật lúc 16:00 ngày 19/12/2026 tại Nhà hàng Sơn Tám và lễ Vu Quy lúc 06:00 ngày 20/12/2026 tại tư gia nhà gái. Thiệp mời của bạn: ${shareUrl}`;
-          copyInvitationMessage(zaloMsg, shareUrl).then(() => {
+          const { self, target } = getGreetingPronouns(fullName);
+          const zaloMsg = `Thân gửi ${fullName}, ${self} xin gửi thiệp mời Vu Quy online mời ${target} dự tiệc cưới thân mật lúc 16:00 ngày 19/12/2026 tại Nhà hàng Sơn Tám và lễ Vu Quy lúc 06:00 ngày 20/12/2026 tại tư gia nhà gái nhé: ${shareUrl}. Rất mong được đón tiếp ${target}!`;
+          copyInvitationMessage(zaloMsg).then(() => {
             showToast(`Đã copy tin nhắn Zalo cho "${fullName}"!`);
           }).catch(() => showToast("Trình duyệt chưa cho phép sao chép lời mời."));
         });
@@ -3533,24 +3583,51 @@
       items.forEach(el => observer.observe(el));
     }
 
-    async function copyInvitationMessage(message, url) {
-      const label = "Thiệp hồng trao tay";
-      const parts = message.split(url);
-      const plainText = parts.join(label + ": " + url);
-      if (window.ClipboardItem && navigator.clipboard?.write) {
-        const link = '<a href="' + escapeHtml(url) + '">' + label + '</a>';
-        const html = parts.map(part => escapeHtml(part).replace(/\r\n|\r|\n/g, "<br>")).join(link);
-        try {
-          await navigator.clipboard.write([new ClipboardItem({
-            "text/plain": new Blob([plainText], { type: "text/plain" }),
-            "text/html": new Blob([html], { type: "text/html" })
-          })]);
-          return;
-        } catch {
-          // Some browsers allow plain text only.
+    function getGreetingPronouns(fullName) {
+      const normalized = (fullName || "").trim().toLowerCase().replace(/\s+/g, " ");
+      const stripped = normalized
+        .replace(/^(hai\s+)?(gia đình|gđ|vợ chồng|vc|đại gia đình)\s+/i, "")
+        .trim();
+
+      const elderTitles = [
+        { pattern: /^(cô chú|chú cô)(?:\s|$)/, target: "cô chú" },
+        { pattern: /^(ông bà|ôb)(?:\s|$)/, target: "ông bà" },
+        { pattern: /^chú(?:\s|$)/, target: "chú" },
+        { pattern: /^bác(?:\s|$)/, target: "bác" },
+        { pattern: /^cô(?:\s|$)/, target: "cô" },
+        { pattern: /^dì(?:\s|$)/, target: "dì" },
+        { pattern: /^cậu(?:\s|$)/, target: "cậu" },
+        { pattern: /^mợ(?:\s|$)/, target: "mợ" },
+        { pattern: /^ông(?:\s|$)/, target: "ông" },
+        { pattern: /^bà(?:\s|$)/, target: "bà" },
+        { pattern: /^thầy(?:\s|$)/, target: "thầy" }
+      ];
+      for (const source of [stripped, normalized]) {
+        for (const item of elderTitles) {
+          if (item.pattern.test(source)) {
+            return { self: "chúng cháu", target: item.target };
+          }
         }
       }
-      await navigator.clipboard.writeText(plainText);
+
+      if (/^(anh chị|anh\/chị|ac)(?:\s|$)/.test(stripped) || /^vợ chồng\s+(anh|chị)(?:\s|$)/.test(normalized)) {
+        return { self: "chúng em", target: "anh chị" };
+      }
+      if (/^anh(?:\s|$)/.test(stripped)) {
+        return { self: "chúng em", target: "anh" };
+      }
+      if (/^chị(?:\s|$)/.test(stripped)) {
+        return { self: "chúng em", target: "chị" };
+      }
+      if (/^em(?:\s|$)/.test(stripped)) {
+        return { self: "anh chị", target: "em" };
+      }
+
+      return { self: "chúng mình", target: "bạn" };
+    }
+
+    async function copyInvitationMessage(message) {
+      await navigator.clipboard.writeText(message);
     }
 
     function escapeHtml(str) {

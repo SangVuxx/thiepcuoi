@@ -4,6 +4,9 @@
 // ========================================================
 
 const WEDDING_CONFIG = {
+  // Dán link Web App Google Apps Script (.../exec) vào đây để tự động lưu danh sách RSVP về Google Sheets
+  rsvpWebhookUrl: "https://script.google.com/macros/s/AKfycbwxIFRPnmP2ShfEd56eklIlbW832m4_iyY9ZJLtB4VHcT37TY-MaeFa0k7LZ60U7VPZ7w/exec",
+
   // 1. Thông tin Chú Rể & Nhà Trai
   groom: {
     fullName: "Vũ Sang",

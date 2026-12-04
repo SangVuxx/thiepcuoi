@@ -219,9 +219,9 @@ Gia đình Bác Hùng"></textarea>
       <label for="msg-template">
         💬 Mẫu tin nhắn gửi kèm qua Zalo / Facebook Messenger:
       </label>
-      <textarea id="msg-template" class="msg-template-input">Thân gửi {Tên}, Sang & Ngọc trân trọng mời bạn tới dự bữa cơm thân mật ngày 19/12/2026 tại tư gia nhà trai và lễ Thành Hôn lúc 12:00 ngày 20/12/2026: {Link}. Rất hân hạnh được đón tiếp!</textarea>
+      <textarea id="msg-template" class="msg-template-input">Thân gửi {Tên}, {Xưng} xin gửi thiệp cưới online mời {Bạn} tới chung vui bữa cơm thân mật ngày 19/12/2026 tại tư gia nhà trai và lễ Thành Hôn lúc 12:00 ngày 20/12/2026 nhé: {Link}. Rất mong được đón tiếp {Bạn}!</textarea>
       <div style="font-size: 11px; color: var(--text-muted); margin-top: 4px;">
-        * <code>{Tên}</code> sẽ tự thay bằng tên người nhận, <code>{Link}</code> sẽ tự thay bằng link thiệp riêng.
+        * <code>{Tên}</code> sẽ tự thay bằng tên người nhận, <code>{Xưng}</code> tự đổi (chúng em / chúng mình / chúng cháu), <code>{Bạn}</code> tự đổi (anh/chị/bạn/chú/bác/cô), <code>{Link}</code> là link thiệp riêng.
       </div>
     </div>
 
@@ -284,7 +284,7 @@ Gia đình Bác Hùng"></textarea>
 
   <script>
     const STORAGE_KEY = "wedding_guest_list_batch";
-    const TEMPLATE_KEY = "wedding_msg_template";
+    const TEMPLATE_KEY = "wedding_msg_template_v2";
 
     const namesInput = document.getElementById("names-input");
     const msgTemplateInput = document.getElementById("msg-template");
@@ -368,9 +368,9 @@ Gia đình Bác Hùng"></textarea>
     function switchTargetSide(side) {
       currentTargetSide = side;
       if (side === "bride") {
-        msgTemplateInput.value = "Thân gửi {Tên}, Hồng Ngọc & Vũ Sang xin gửi thiệp mời Vu Quy online mời bạn tới chung vui bữa cơm thân mật tại Nhà hàng Sơn Tám (Phú Thọ) lúc 16:00 ngày 19/12/2026 và lễ Vu Quy lúc 06:00 ngày 20/12/2026 tại tư gia nhà gái: {Link} . Rất mong được đón tiếp bạn!";
+        msgTemplateInput.value = "Thân gửi {Tên}, {Xưng} xin gửi thiệp mời Vu Quy online mời {Bạn} dự tiệc cưới thân mật tại Nhà hàng Sơn Tám (Phú Thọ) lúc 16:00 ngày 19/12/2026 và lễ Vu Quy lúc 06:00 ngày 20/12/2026 tại tư gia nhà gái nhé: {Link}. Rất mong được đón tiếp {Bạn}!";
       } else {
-        msgTemplateInput.value = "Thân gửi {Tên}, Sang & Ngọc xin gửi thiệp cưới online mời bạn tới chung vui bữa cơm thân mật tại tư gia nhà trai (Ninh Bình) ngày 19/12/2026 và lễ Thành Hôn 12:00 ngày 20/12/2026: {Link} . Rất mong được đón tiếp bạn!";
+        msgTemplateInput.value = "Thân gửi {Tên}, {Xưng} xin gửi thiệp cưới online mời {Bạn} tới chung vui bữa cơm thân mật ngày 19/12/2026 tại tư gia nhà trai (Ninh Bình) và lễ Thành Hôn lúc 12:00 ngày 20/12/2026 nhé: {Link}. Rất mong được đón tiếp {Bạn}!";
       }
       renderTable();
     }
@@ -384,7 +384,14 @@ Gia đình Bác Hùng"></textarea>
     function formatMessage(name) {
       const tpl = msgTemplateInput.value;
       const link = getGuestLink(name);
-      return tpl.replace(/\{(Tên|Link)\}/g, (_, field) => field === "Tên" ? name : link);
+      const { self, target } = getGreetingPronouns(name);
+      return tpl.replace(/\{(Tên|Link|Xưng|Bạn)\}/g, (_, field) => {
+        if (field === "Tên") return name;
+        if (field === "Link") return link;
+        if (field === "Xưng") return self;
+        if (field === "Bạn") return target;
+        return _;
+      });
     }
 
     function saveAndRender() {
@@ -467,7 +474,7 @@ Gia đình Bác Hùng"></textarea>
 
     window.copyMessage = function(name, id) {
       const msg = formatMessage(name);
-      copyInvitationMessage(msg, getGuestLink(name)).then(() => {
+      copyInvitationMessage(msg).then(() => {
         // Tự động đánh dấu đã gửi
         const g = guests.find(x => x.id === id);
         if (g && !g.sent) {
@@ -487,24 +494,51 @@ Gia đình Bác Hùng"></textarea>
       }, 3000);
     }
 
-    async function copyInvitationMessage(message, url) {
-      const label = "Thiệp hồng trao tay";
-      const parts = message.split(url);
-      const plainText = parts.join(label + ": " + url);
-      if (window.ClipboardItem && navigator.clipboard?.write) {
-        const link = '<a href="' + escapeHtml(url) + '">' + label + '</a>';
-        const html = parts.map(part => escapeHtml(part).replace(/\r\n|\r|\n/g, "<br>")).join(link);
-        try {
-          await navigator.clipboard.write([new ClipboardItem({
-            "text/plain": new Blob([plainText], { type: "text/plain" }),
-            "text/html": new Blob([html], { type: "text/html" })
-          })]);
-          return;
-        } catch {
-          // Some browsers allow plain text only.
+    function getGreetingPronouns(fullName) {
+      const normalized = (fullName || "").trim().toLowerCase().replace(/\s+/g, " ");
+      const stripped = normalized
+        .replace(/^(hai\s+)?(gia đình|gđ|vợ chồng|vc|đại gia đình)\s+/i, "")
+        .trim();
+
+      const elderTitles = [
+        { pattern: /^(cô chú|chú cô)(?:\s|$)/, target: "cô chú" },
+        { pattern: /^(ông bà|ôb)(?:\s|$)/, target: "ông bà" },
+        { pattern: /^chú(?:\s|$)/, target: "chú" },
+        { pattern: /^bác(?:\s|$)/, target: "bác" },
+        { pattern: /^cô(?:\s|$)/, target: "cô" },
+        { pattern: /^dì(?:\s|$)/, target: "dì" },
+        { pattern: /^cậu(?:\s|$)/, target: "cậu" },
+        { pattern: /^mợ(?:\s|$)/, target: "mợ" },
+        { pattern: /^ông(?:\s|$)/, target: "ông" },
+        { pattern: /^bà(?:\s|$)/, target: "bà" },
+        { pattern: /^thầy(?:\s|$)/, target: "thầy" }
+      ];
+      for (const source of [stripped, normalized]) {
+        for (const item of elderTitles) {
+          if (item.pattern.test(source)) {
+            return { self: "chúng cháu", target: item.target };
+          }
         }
       }
-      await navigator.clipboard.writeText(plainText);
+
+      if (/^(anh chị|anh\/chị|ac)(?:\s|$)/.test(stripped) || /^vợ chồng\s+(anh|chị)(?:\s|$)/.test(normalized)) {
+        return { self: "chúng em", target: "anh chị" };
+      }
+      if (/^anh(?:\s|$)/.test(stripped)) {
+        return { self: "chúng em", target: "anh" };
+      }
+      if (/^chị(?:\s|$)/.test(stripped)) {
+        return { self: "chúng em", target: "chị" };
+      }
+      if (/^em(?:\s|$)/.test(stripped)) {
+        return { self: "anh chị", target: "em" };
+      }
+
+      return { self: "chúng mình", target: "bạn" };
+    }
+
+    async function copyInvitationMessage(message) {
+      await navigator.clipboard.writeText(message);
     }
 
     function escapeHtml(str) {
