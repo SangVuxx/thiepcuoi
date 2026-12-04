@@ -11,7 +11,7 @@
       padding: 30px 16px;
     }
     .admin-container {
-      max-width: 900px;
+      max-width: 960px;
       margin: 0 auto;
       background: #ffffff;
       border-radius: var(--radius-md);
@@ -21,7 +21,7 @@
     }
     .admin-header {
       text-align: center;
-      margin-bottom: 30px;
+      margin-bottom: 24px;
       padding-bottom: 20px;
       border-bottom: 1px dashed var(--gold-border);
     }
@@ -36,8 +36,70 @@
       font-size: 14px;
       color: var(--text-muted);
     }
-    .batch-input-area {
+    /* Tabs Nhà Trai / Nhà Gái */
+    .side-tabs {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
       margin-bottom: 24px;
+      background: #fdf6f7;
+      padding: 8px;
+      border-radius: 12px;
+      border: 1px solid var(--crimson-border);
+    }
+    .side-tab-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 16px;
+      border: 1.5px solid transparent;
+      border-radius: 9px;
+      background: transparent;
+      color: var(--text-body);
+      font-family: var(--font-sans);
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+    .side-tab-btn:hover {
+      background: rgba(255, 255, 255, 0.7);
+      color: var(--crimson-royal);
+    }
+    .side-tab-btn.active {
+      background: linear-gradient(135deg, var(--crimson-royal) 0%, var(--crimson-deep) 100%);
+      color: #ffffff;
+      border-color: var(--crimson-royal);
+      box-shadow: 0 6px 18px rgba(142, 21, 38, 0.22);
+    }
+    .tab-count-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 24px;
+      height: 22px;
+      padding: 0 7px;
+      border-radius: 20px;
+      font-size: 11.5px;
+      font-weight: 700;
+      background: rgba(142, 21, 38, 0.12);
+      color: var(--crimson-royal);
+    }
+    .side-tab-btn.active .tab-count-pill {
+      background: rgba(255, 255, 255, 0.22);
+      color: #fff8ea;
+    }
+    @media (max-width: 600px) {
+      .side-tabs {
+        grid-template-columns: 1fr;
+      }
+      .admin-container {
+        padding: 24px 16px;
+      }
+    }
+    .batch-input-area {
+      margin-bottom: 20px;
     }
     .batch-input-area label {
       display: block;
@@ -48,7 +110,7 @@
     }
     .batch-textarea {
       width: 100%;
-      height: 140px;
+      height: 120px;
       padding: 14px;
       border: 1px solid #d5ded4;
       border-radius: var(--radius-sm);
@@ -65,16 +127,16 @@
     .batch-controls {
       display: flex;
       flex-wrap: wrap;
-      gap: 12px;
+      gap: 10px;
       align-items: center;
-      margin-bottom: 24px;
+      margin-bottom: 20px;
     }
     .msg-template-box {
       background: #fafaf8;
       border: 1px solid #e3e8e2;
       border-radius: var(--radius-sm);
       padding: 16px;
-      margin-bottom: 24px;
+      margin-bottom: 20px;
     }
     .msg-template-box label {
       font-size: 13px;
@@ -85,7 +147,7 @@
     }
     .msg-template-input {
       width: 100%;
-      height: 70px;
+      height: 76px;
       padding: 10px;
       font-size: 13px;
       border: 1px solid #d5ded4;
@@ -94,15 +156,58 @@
     }
     .stats-bar {
       display: flex;
+      flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
+      gap: 10px;
       background: var(--crimson-light);
-      padding: 12px 18px;
+      padding: 14px 18px;
       border-radius: var(--radius-sm);
-      margin-bottom: 20px;
-      font-size: 14px;
+      margin-bottom: 16px;
+      font-size: 13.5px;
       font-weight: 600;
       color: var(--crimson-royal);
+    }
+    .filter-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .filter-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .filter-pill {
+      padding: 6px 13px;
+      border-radius: 20px;
+      border: 1px solid #ddd;
+      background: #fff;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-body);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .filter-pill.active, .filter-pill:hover {
+      background: var(--crimson-royal);
+      border-color: var(--crimson-royal);
+      color: #fff;
+    }
+    .search-input {
+      padding: 7px 12px;
+      border: 1px solid #d5ded4;
+      border-radius: 20px;
+      font-size: 12.5px;
+      min-width: 210px;
+      font-family: var(--font-sans);
+    }
+    .search-input:focus {
+      outline: none;
+      border-color: var(--crimson-royal);
     }
     .guest-table-wrapper {
       overflow-x: auto;
@@ -116,6 +221,7 @@
       padding: 12px 14px;
       border-bottom: 1px solid #eee;
       text-align: left;
+      vertical-align: middle;
     }
     .guest-table th {
       background: #fdf8f9;
@@ -126,20 +232,36 @@
       letter-spacing: 1px;
     }
     .status-badge {
-      display: inline-block;
-      padding: 3px 10px;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 11px;
       border-radius: 20px;
-      font-size: 11px;
-      font-weight: 600;
+      font-size: 11.5px;
+      font-weight: 700;
       cursor: pointer;
+      user-select: none;
+      white-space: nowrap;
     }
-    .status-badge.sent {
+    .status-badge.attending {
       background: #e6f4ea;
       color: #137333;
+      border: 1px solid #a8dab5;
+    }
+    .status-badge.absent {
+      background: #fce8e6;
+      color: #c5221f;
+      border: 1px solid #f5b7b1;
     }
     .status-badge.pending {
       background: #f1f3f4;
       color: #5f6368;
+      border: 1px solid #dadce0;
+    }
+    .rsvp-meta {
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-top: 4px;
     }
     .btn-action-small {
       display: inline-flex;
@@ -190,71 +312,87 @@
 <body>
 
   <div class="admin-container">
-    <a href="index.html" class="back-home-link">
+    <a id="back-home-link" href="index.html" class="back-home-link">
       &larr; Quay lại trang thiệp cưới
     </a>
 
     <div class="admin-header">
-      <h1 class="admin-title">Công Cụ Tạo Link Thiệp Cưới Cho Từng Người</h1>
+      <h1 class="admin-title">Quản Lý Danh Sách &amp; Tạo Link Thiệp Cưới</h1>
       <p class="admin-desc">
-        Dán danh sách bạn bè để tự động tạo đường link riêng có tên từng người. Mỗi người mở thiệp sẽ thấy tên mình xuất hiện trang trọng!
+        Tách riêng danh sách Nhà Trai &amp; Nhà Gái, tự động tạo link cá nhân hóa và cập nhật trạng thái khách xác nhận <strong>Tham dự / Vắng mặt</strong>.
       </p>
+    </div>
+
+    <!-- 2 Tab Chia Riêng Danh Sách Thiệp Nhà Trai & Nhà Gái -->
+    <div class="side-tabs" role="tablist">
+      <button type="button" class="side-tab-btn active" id="tab-btn-groom" role="tab" aria-selected="true" onclick="switchTargetSide('groom')">
+        <span>🏠 Danh Sách Thiệp Nhà Trai</span>
+        <span class="tab-count-pill" id="tab-count-groom">0</span>
+      </button>
+      <button type="button" class="side-tab-btn" id="tab-btn-bride" role="tab" aria-selected="false" onclick="switchTargetSide('bride')">
+        <span>🌸 Danh Sách Thiệp Nhà Gái</span>
+        <span class="tab-count-pill" id="tab-count-bride">0</span>
+      </button>
     </div>
 
     <!-- Ô Nhập danh sách bạn bè -->
     <div class="batch-input-area">
-      <label for="names-input">
-        📝 Dán danh sách bạn bè (Mỗi người 1 dòng hoặc cách nhau bằng dấu phẩy):
+      <label for="names-input" id="names-input-label">
+        📝 Dán danh sách khách mời <strong>Nhà Trai</strong> (Mỗi người 1 dòng hoặc cách nhau bằng dấu phẩy):
       </label>
       <textarea id="names-input" class="batch-textarea" placeholder="Ví dụ:
-Hoàng Nam
-Thanh Hương
-Anh Tuấn & Người thương
-Bạn Thảo (Đại học)
+Anh Hiển
+Bạn Long
+Chị Lan
 Gia đình Bác Hùng"></textarea>
     </div>
 
     <!-- Mẫu lời nhắn gửi kèm Zalo / Messenger -->
     <div class="msg-template-box">
-      <label for="msg-template">
-        💬 Mẫu tin nhắn gửi kèm qua Zalo / Facebook Messenger:
+      <label for="msg-template" id="msg-template-label">
+        💬 Mẫu tin nhắn gửi kèm qua Zalo / Facebook Messenger (Nhà Trai):
       </label>
-      <textarea id="msg-template" class="msg-template-input">Thân gửi {Tên}, {Xưng} xin gửi thiệp cưới online mời {Bạn} tới chung vui bữa cơm thân mật ngày 19/12/2026 tại tư gia nhà trai và lễ Thành Hôn lúc 12:00 ngày 20/12/2026 nhé: {Link}. Rất mong được đón tiếp {Bạn}!</textarea>
+      <textarea id="msg-template" class="msg-template-input"></textarea>
       <div style="font-size: 11px; color: var(--text-muted); margin-top: 4px;">
         * <code>{Tên}</code> sẽ tự thay bằng tên người nhận, <code>{Xưng}</code> tự đổi (chúng em / chúng mình / chúng cháu), <code>{Bạn}</code> tự đổi (anh/chị/bạn/chú/bác/cô), <code>{Link}</code> là link thiệp riêng.
       </div>
     </div>
 
     <!-- Các nút thao tác -->
-    
-      <div style="background: #fdf5f6; border: 1.5px solid var(--crimson-border); border-radius: var(--radius-sm); padding: 12px 16px; margin-bottom: 18px; display: flex; align-items: center; gap: 20px; flex-wrap: wrap;">
-        <span style="font-weight: 700; font-size: 13.5px; color: var(--crimson-royal);">Chọn Mẫu Thiệp Gửi Khách:</span>
-        <label style="display: inline-flex; align-items: center; gap: 6px; font-size: 13.5px; cursor: pointer; font-weight: 600;">
-          <input type="radio" name="target_wedding_side" value="groom" checked id="radio-side-groom" onchange="switchTargetSide('groom')">
-          <span>🏠 Thiệp Nhà Trai (index.html - Ninh Bình)</span>
-        </label>
-        <label style="display: inline-flex; align-items: center; gap: 6px; font-size: 13.5px; cursor: pointer; font-weight: 600;">
-          <input type="radio" name="target_wedding_side" value="bride" id="radio-side-bride" onchange="switchTargetSide('bride')">
-          <span>🌸 Thiệp Nhà Gái (nha-gai.html - Phú Thọ)</span>
-        </label>
-      </div>
-
-      <div class="batch-controls">
+    <div class="batch-controls">
       <button id="btn-create-list" class="btn-primary">
         🚀 Tạo Danh Sách Link Thiệp
       </button>
-      <button id="btn-clear-list" class="btn-secondary">
-        🗑️ Xóa Danh Sách
+      <button id="btn-sync-rsvp" class="btn-secondary" style="border-color: #137333; color: #137333;">
+        🔄 Đồng Bộ Xác Nhận Từ Google Sheets
       </button>
       <button id="btn-copy-all" class="btn-secondary">
-        📋 Copy Toàn Bộ Link (Để lưu file Excel)
+        📋 Copy Toàn Bộ Link
+      </button>
+      <button id="btn-clear-list" class="btn-secondary" style="color: #c5221f; border-color: #f5b7b1;">
+        🗑️ Xóa Danh Sách Tab Này
       </button>
     </div>
 
     <!-- Thanh thống kê -->
     <div class="stats-bar">
-      <div>Tổng cộng: <span id="stat-total" style="color: var(--primary-green);">0</span> khách mời</div>
-      <div>Đã gửi: <span id="stat-sent" style="color: #137333;">0</span> | Chưa gửi: <span id="stat-pending" style="color: #d93025;">0</span></div>
+      <div>Tổng cộng (<span id="stat-side-label">Nhà Trai</span>): <span id="stat-total">0</span> khách</div>
+      <div style="display: flex; flex-wrap: wrap; gap: 14px;">
+        <span style="color: #137333;">✓ Tham dự: <span id="stat-attending">0</span> (<span id="stat-people">0</span> người)</span>
+        <span style="color: #c5221f;">✕ Vắng mặt: <span id="stat-absent">0</span></span>
+        <span style="color: #5f6368;">⏳ Chưa xác nhận: <span id="stat-pending">0</span></span>
+      </div>
+    </div>
+
+    <!-- Bộ lọc trạng thái & tìm kiếm -->
+    <div class="filter-toolbar">
+      <div class="filter-pills" id="filter-pills">
+        <button type="button" class="filter-pill active" data-filter="all">Tất cả</button>
+        <button type="button" class="filter-pill" data-filter="attending">✓ Tham dự</button>
+        <button type="button" class="filter-pill" data-filter="absent">✕ Vắng mặt</button>
+        <button type="button" class="filter-pill" data-filter="pending">⏳ Chưa xác nhận</button>
+      </div>
+      <input type="text" id="search-guest-input" class="search-input" placeholder="🔍 Tìm tên hoặc SĐT khách..." />
     </div>
 
     <!-- Bảng danh sách từng người -->
@@ -264,8 +402,8 @@ Gia đình Bác Hùng"></textarea>
           <tr>
             <th style="width: 50px;">STT</th>
             <th>Tên Khách Mời</th>
-            <th style="width: 110px;">Trạng Thái</th>
-            <th style="width: 290px;">Thao Tác</th>
+            <th style="width: 155px;">Trạng Thái Tham Dự</th>
+            <th style="width: 280px;">Thao Tác</th>
           </tr>
         </thead>
         <tbody id="guest-table-body">
@@ -283,100 +421,178 @@ Gia đình Bác Hùng"></textarea>
   <div id="toast-notice" class="toast-notice"></div>
 
   <script>
-    const STORAGE_KEY = "wedding_guest_list_batch";
-    const TEMPLATE_KEY = "wedding_msg_template_v2";
+    const RSVP_WEBHOOK_URL = "https://script.google.com/macros/s/AKfycbwxIFRPnmP2ShfEd56eklIlbW832m4_iyY9ZJLtB4VHcT37TY-MaeFa0k7LZ60U7VPZ7w/exec";
+    const STORAGE_KEYS = {
+      groom: "wedding_guest_list_groom",
+      bride: "wedding_guest_list_bride"
+    };
+    const TEMPLATE_KEYS = {
+      groom: "wedding_msg_template_groom_v2",
+      bride: "wedding_msg_template_bride_v2"
+    };
+    const DEFAULT_TEMPLATES = {
+      groom: "Thân gửi {Tên}, {Xưng} xin gửi thiệp cưới online mời {Bạn} tới chung vui bữa cơm thân mật ngày 19/12/2026 tại tư gia nhà trai (Ninh Bình) và lễ Thành Hôn lúc 12:00 ngày 20/12/2026 nhé: {Link}. Rất mong được đón tiếp {Bạn}!",
+      bride: "Thân gửi {Tên}, {Xưng} xin gửi thiệp mời Vu Quy online mời {Bạn} dự tiệc cưới thân mật tại Nhà hàng Sơn Tám (Phú Thọ) lúc 16:00 ngày 19/12/2026 và lễ Vu Quy lúc 06:00 ngày 20/12/2026 tại tư gia nhà gái nhé: {Link}. Rất mong được đón tiếp {Bạn}!"
+    };
 
     const namesInput = document.getElementById("names-input");
+    const namesInputLabel = document.getElementById("names-input-label");
     const msgTemplateInput = document.getElementById("msg-template");
+    const msgTemplateLabel = document.getElementById("msg-template-label");
+    const backHomeLink = document.getElementById("back-home-link");
     const btnCreate = document.getElementById("btn-create-list");
+    const btnSyncRsvp = document.getElementById("btn-sync-rsvp");
     const btnClear = document.getElementById("btn-clear-list");
     const btnCopyAll = document.getElementById("btn-copy-all");
     const tableBody = document.getElementById("guest-table-body");
-    const statTotal = document.getElementById("stat-total");
-    const statSent = document.getElementById("stat-sent");
-    const statPending = document.getElementById("stat-pending");
+    const searchInput = document.getElementById("search-guest-input");
 
-    let guests = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
-    const savedTemplate = localStorage.getItem(TEMPLATE_KEY);
-    if (savedTemplate) {
-      msgTemplateInput.value = savedTemplate;
+    function normalizeGuestRecord(g) {
+      let rsvpStatus = g.rsvpStatus;
+      if (!rsvpStatus) {
+        rsvpStatus = "pending";
+      }
+      return {
+        id: g.id || (Date.now() + Math.random().toString(36).substr(2, 4)),
+        name: String(g.name || "").trim(),
+        rsvpStatus,
+        guestCount: Number(g.guestCount) || 1,
+        phone: String(g.phone || "").trim()
+      };
     }
 
+    function loadGuestsBySide() {
+      let groom = JSON.parse(localStorage.getItem(STORAGE_KEYS.groom) || "null");
+      let bride = JSON.parse(localStorage.getItem(STORAGE_KEYS.bride) || "null");
+      if (groom === null) {
+        const legacy = JSON.parse(localStorage.getItem("wedding_guest_list_batch") || "[]");
+        groom = Array.isArray(legacy) ? legacy : [];
+      }
+      if (bride === null) {
+        bride = [];
+      }
+      return {
+        groom: groom.map(normalizeGuestRecord).filter(g => g.name),
+        bride: bride.map(normalizeGuestRecord).filter(g => g.name)
+      };
+    }
+
+    let guestLists = loadGuestsBySide();
     let currentTargetSide = "groom";
+    let currentFilter = "all";
+
+    function loadTemplateForSide(side) {
+      const saved = localStorage.getItem(TEMPLATE_KEYS[side]);
+      msgTemplateInput.value = saved || DEFAULT_TEMPLATES[side];
+    }
+
+    loadTemplateForSide(currentTargetSide);
     renderTable();
+
+    // Tự động đồng bộ trạng thái Tham dự / Vắng mặt từ Google Sheets khi mở trang
+    syncRsvpFromGoogleSheets(true);
 
     // Lưu mẫu tin nhắn khi thay đổi
     msgTemplateInput.addEventListener("input", () => {
-      localStorage.setItem(TEMPLATE_KEY, msgTemplateInput.value);
+      localStorage.setItem(TEMPLATE_KEYS[currentTargetSide], msgTemplateInput.value);
     });
 
-    // Tạo danh sách
+    // Bộ lọc trạng thái
+    document.querySelectorAll("#filter-pills .filter-pill").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#filter-pills .filter-pill").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        currentFilter = btn.getAttribute("data-filter") || "all";
+        renderTable();
+      });
+    });
+
+    if (searchInput) {
+      searchInput.addEventListener("input", renderTable);
+    }
+
+    // Tạo danh sách cho tab hiện tại
     btnCreate.addEventListener("click", () => {
       const rawText = namesInput.value.trim();
       if (!rawText) {
-        showToast("Vui lòng nhập danh sách tên bạn bè nhé!");
+        showToast("Vui lòng nhập danh sách tên khách mời nhé!");
         return;
       }
 
-      // Tách theo dòng hoặc dấu phẩy
       const lines = rawText.split(/\r?\n|,/).map(s => s.trim()).filter(Boolean);
       if (lines.length === 0) return;
 
+      const list = guestLists[currentTargetSide];
+      let addedCount = 0;
       lines.forEach(name => {
-        // Kiểm tra không thêm trùng
-        if (!guests.some(g => g.name.toLowerCase() === name.toLowerCase())) {
-          guests.push({
-            id: Date.now() + Math.random().toString(36).substr(2, 4),
-            name: name,
-            sent: false
-          });
+        if (!list.some(g => g.name.toLowerCase() === name.toLowerCase())) {
+          list.push(normalizeGuestRecord({ name, rsvpStatus: "pending" }));
+          addedCount++;
         }
       });
 
       saveAndRender();
       namesInput.value = "";
-      showToast(`Đã thêm thành công ${lines.length} khách mời!`);
+      showToast(`Đã thêm ${addedCount} khách vào danh sách ${currentTargetSide === "bride" ? "Nhà Gái" : "Nhà Trai"}!`);
     });
 
-    // Xóa toàn bộ
+    // Đồng bộ thủ công từ Google Sheets
+    btnSyncRsvp.addEventListener("click", () => {
+      syncRsvpFromGoogleSheets(false);
+    });
+
+    // Xóa danh sách của tab đang chọn
     btnClear.addEventListener("click", () => {
-      if (confirm("Bạn có chắc chắn muốn xóa toàn bộ danh sách khách mời này không?")) {
-        guests = [];
+      const sideLabel = currentTargetSide === "bride" ? "Nhà Gái" : "Nhà Trai";
+      if (confirm(`Bạn có chắc chắn muốn xóa toàn bộ danh sách khách mời ${sideLabel} không?`)) {
+        guestLists[currentTargetSide] = [];
         saveAndRender();
-        showToast("Đã xóa danh sách!");
+        showToast(`Đã xóa danh sách ${sideLabel}!`);
       }
     });
 
-    // Copy toàn bộ
+    // Copy toàn bộ link của tab đang chọn
     btnCopyAll.addEventListener("click", () => {
-      if (!guests.length) {
+      const list = guestLists[currentTargetSide];
+      if (!list.length) {
         showToast("Chưa có khách mời nào để sao chép!");
         return;
       }
-      const text = guests.map((g, idx) => {
+      const text = list.map((g, idx) => {
         const link = getGuestLink(g.name);
         return `${idx + 1}. ${g.name} - ${link}`;
       }).join("\n");
 
       navigator.clipboard.writeText(text).then(() => {
-        showToast("Đã sao chép toàn bộ danh sách link!");
+        showToast(`Đã sao chép toàn bộ link ${currentTargetSide === "bride" ? "Nhà Gái" : "Nhà Trai"}!`);
       });
     });
 
+    window.switchTargetSide = function(side) {
+      currentTargetSide = side === "bride" ? "bride" : "groom";
+      const isBride = currentTargetSide === "bride";
 
+      document.getElementById("tab-btn-groom").classList.toggle("active", !isBride);
+      document.getElementById("tab-btn-groom").setAttribute("aria-selected", String(!isBride));
+      document.getElementById("tab-btn-bride").classList.toggle("active", isBride);
+      document.getElementById("tab-btn-bride").setAttribute("aria-selected", String(isBride));
 
-    function switchTargetSide(side) {
-      currentTargetSide = side;
-      if (side === "bride") {
-        msgTemplateInput.value = "Thân gửi {Tên}, {Xưng} xin gửi thiệp mời Vu Quy online mời {Bạn} dự tiệc cưới thân mật tại Nhà hàng Sơn Tám (Phú Thọ) lúc 16:00 ngày 19/12/2026 và lễ Vu Quy lúc 06:00 ngày 20/12/2026 tại tư gia nhà gái nhé: {Link}. Rất mong được đón tiếp {Bạn}!";
-      } else {
-        msgTemplateInput.value = "Thân gửi {Tên}, {Xưng} xin gửi thiệp cưới online mời {Bạn} tới chung vui bữa cơm thân mật ngày 19/12/2026 tại tư gia nhà trai (Ninh Bình) và lễ Thành Hôn lúc 12:00 ngày 20/12/2026 nhé: {Link}. Rất mong được đón tiếp {Bạn}!";
+      if (namesInputLabel) {
+        namesInputLabel.innerHTML = `📝 Dán danh sách khách mời <strong>${isBride ? "Nhà Gái" : "Nhà Trai"}</strong> (Mỗi người 1 dòng hoặc cách nhau bằng dấu phẩy):`;
       }
-      renderTable();
-    }
+      if (msgTemplateLabel) {
+        msgTemplateLabel.textContent = `💬 Mẫu tin nhắn gửi kèm qua Zalo / Facebook Messenger (${isBride ? "Nhà Gái" : "Nhà Trai"}):`;
+      }
+      if (backHomeLink) {
+        backHomeLink.href = isBride ? "nha-gai.html" : "index.html";
+      }
 
-    function getGuestLink(name) {
-      const targetFile = currentTargetSide === "bride" ? "nha-gai.html" : "index.html";
+      loadTemplateForSide(currentTargetSide);
+      renderTable();
+    };
+
+    function getGuestLink(name, side = currentTargetSide) {
+      const targetFile = side === "bride" ? "nha-gai.html" : "index.html";
       const currentUrl = new URL(targetFile, window.location.href).href;
       return `${currentUrl}?to=${encodeURIComponent(name)}`;
     }
@@ -394,32 +610,135 @@ Gia đình Bác Hùng"></textarea>
       });
     }
 
+    function saveAllLists() {
+      localStorage.setItem(STORAGE_KEYS.groom, JSON.stringify(guestLists.groom));
+      localStorage.setItem(STORAGE_KEYS.bride, JSON.stringify(guestLists.bride));
+    }
+
     function saveAndRender() {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(guests));
+      saveAllLists();
       renderTable();
     }
 
-    function renderTable() {
-      statTotal.textContent = guests.length;
-      const sentCount = guests.filter(g => g.sent).length;
-      statSent.textContent = sentCount;
-      statPending.textContent = guests.length - sentCount;
+    function mapRsvpStatus(rawStatus) {
+      return /không|vắng|bận|absent/i.test(String(rawStatus || "")) ? "absent" : "attending";
+    }
 
-      if (!guests.length) {
+    function applyRsvpRecords(rsvps) {
+      let updated = 0;
+      rsvps.forEach(item => {
+        const side = /gái|bride|nha-gai/i.test(String(item.side || "")) ? "bride" : "groom";
+        const list = guestLists[side];
+        const status = mapRsvpStatus(item.status);
+        const count = Number(item.count) || 1;
+        const phone = String(item.phone || "").trim();
+        const candidateKeys = [item.guestParam, item.name]
+          .map(s => String(s || "").trim().toLowerCase())
+          .filter(Boolean);
+
+        let match = list.find(g => candidateKeys.includes(g.name.toLowerCase()));
+        if (match) {
+          if (match.rsvpStatus !== status || match.guestCount !== count || (phone && match.phone !== phone)) {
+            match.rsvpStatus = status;
+            match.guestCount = count;
+            if (phone) match.phone = phone;
+            updated++;
+          }
+        } else if (item.name || item.guestParam) {
+          const displayName = String(item.guestParam || item.name).trim();
+          list.push(normalizeGuestRecord({
+            name: displayName,
+            rsvpStatus: status,
+            guestCount: count,
+            phone
+          }));
+          updated++;
+        }
+      });
+      return updated;
+    }
+
+    async function syncRsvpFromGoogleSheets(silent) {
+      if (!RSVP_WEBHOOK_URL) return;
+      if (!silent && btnSyncRsvp) {
+        btnSyncRsvp.disabled = true;
+        btnSyncRsvp.textContent = "⏳ Đang đồng bộ...";
+      }
+      try {
+        const sep = RSVP_WEBHOOK_URL.includes("?") ? "&" : "?";
+        const res = await fetch(`${RSVP_WEBHOOK_URL}${sep}action=list&t=${Date.now()}`);
+        const json = await res.json();
+        if (json && Array.isArray(json.rsvps)) {
+          const updated = applyRsvpRecords(json.rsvps);
+          saveAndRender();
+          if (!silent) {
+            showToast(updated > 0
+              ? `Đã đồng bộ xong! Cập nhật ${updated} phản hồi từ Google Sheets.`
+              : `Đã đồng bộ (${json.rsvps.length} phản hồi từ Google Sheets, chưa có thay đổi mới).`);
+          }
+        } else if (!silent) {
+          showToast("Google Apps Script chưa bật API đọc danh sách (?action=list). Hãy cập nhật lại Code.gs & Deploy phiên bản mới!");
+        }
+      } catch (err) {
+        console.log("Sync RSVP error:", err);
+        if (!silent) {
+          showToast("Không kết nối được Google Sheets để đồng bộ. Kiểm tra lại mạng hoặc bản Deploy!");
+        }
+      } finally {
+        if (!silent && btnSyncRsvp) {
+          btnSyncRsvp.disabled = false;
+          btnSyncRsvp.textContent = "🔄 Đồng Bộ Xác Nhận Từ Google Sheets";
+        }
+      }
+    }
+
+    function renderTable() {
+      document.getElementById("tab-count-groom").textContent = guestLists.groom.length;
+      document.getElementById("tab-count-bride").textContent = guestLists.bride.length;
+
+      const list = guestLists[currentTargetSide];
+      const attendingGuests = list.filter(g => g.rsvpStatus === "attending");
+      const absentCount = list.filter(g => g.rsvpStatus === "absent").length;
+      const pendingCount = list.filter(g => g.rsvpStatus === "pending").length;
+      const totalPeople = attendingGuests.reduce((sum, g) => sum + (Number(g.guestCount) || 1), 0);
+
+      document.getElementById("stat-side-label").textContent = currentTargetSide === "bride" ? "Nhà Gái" : "Nhà Trai";
+      document.getElementById("stat-total").textContent = list.length;
+      document.getElementById("stat-attending").textContent = attendingGuests.length;
+      document.getElementById("stat-people").textContent = totalPeople;
+      document.getElementById("stat-absent").textContent = absentCount;
+      document.getElementById("stat-pending").textContent = pendingCount;
+
+      const q = (searchInput ? searchInput.value : "").trim().toLowerCase();
+      const filtered = list.filter(g => {
+        if (currentFilter !== "all" && g.rsvpStatus !== currentFilter) return false;
+        if (q && !g.name.toLowerCase().includes(q) && !g.phone.toLowerCase().includes(q)) return false;
+        return true;
+      });
+
+      if (!filtered.length) {
         tableBody.innerHTML = `
           <tr>
             <td colspan="4" style="text-align: center; color: var(--text-muted); padding: 30px;">
-              Chưa có danh sách khách mời. Hãy nhập tên ở trên và bấm "Tạo Danh Sách Link Thiệp" nhé!
+              ${list.length ? "Không có khách nào khớp bộ lọc hiện tại." : `Chưa có danh sách khách mời ${currentTargetSide === "bride" ? "Nhà Gái" : "Nhà Trai"}. Hãy nhập tên ở trên và bấm "Tạo Danh Sách Link Thiệp" nhé!`}
             </td>
           </tr>
         `;
         return;
       }
 
-      tableBody.innerHTML = guests.map((g, idx) => {
+      tableBody.innerHTML = filtered.map((g, idx) => {
         const link = getGuestLink(g.name);
-        const sentBadgeClass = g.sent ? "sent" : "pending";
-        const sentBadgeText = g.sent ? "✓ Đã Gửi" : "Chưa Gửi";
+        let badgeClass = "pending";
+        let badgeText = "⏳ Chưa xác nhận";
+        if (g.rsvpStatus === "attending") {
+          badgeClass = "attending";
+          badgeText = `✓ Tham dự (${g.guestCount || 1} người)`;
+        } else if (g.rsvpStatus === "absent") {
+          badgeClass = "absent";
+          badgeText = "✕ Vắng mặt";
+        }
+        const metaLine = g.phone ? `<div class="rsvp-meta">📞 ${escapeHtml(g.phone)}</div>` : "";
 
         return `
           <tr>
@@ -429,12 +748,13 @@ Gia đình Bác Hùng"></textarea>
               <div style="font-size: 11px; color: var(--text-muted); word-break: break-all;">${link}</div>
             </td>
             <td>
-              <span class="status-badge ${sentBadgeClass}" onclick="toggleSent('${g.id}')" title="Bấm để đổi trạng thái">
-                ${sentBadgeText}
+              <span class="status-badge ${badgeClass}" onclick="cycleRsvpStatus('${g.id}')" title="Bấm để đổi nhanh: Chưa xác nhận -> Tham dự -> Vắng mặt">
+                ${badgeText}
               </span>
+              ${metaLine}
             </td>
             <td>
-              <button class="btn-action-small btn-action-zalo" onclick="copyMessage('${escapeAttr(g.name)}', '${g.id}')">
+              <button class="btn-action-small btn-action-zalo" onclick="copyMessage('${escapeAttr(g.name)}')">
                 💬 Copy Tin Zalo
               </button>
               <button class="btn-action-small" onclick="copyLink('${escapeAttr(link)}')">
@@ -452,16 +772,17 @@ Gia đình Bác Hùng"></textarea>
       }).join("");
     }
 
-    window.toggleSent = function(id) {
-      const g = guests.find(x => x.id === id);
-      if (g) {
-        g.sent = !g.sent;
-        saveAndRender();
-      }
+    window.cycleRsvpStatus = function(id) {
+      const g = guestLists[currentTargetSide].find(x => x.id === id);
+      if (!g) return;
+      const order = ["pending", "attending", "absent"];
+      const nextIdx = (order.indexOf(g.rsvpStatus) + 1) % order.length;
+      g.rsvpStatus = order[nextIdx];
+      saveAndRender();
     };
 
     window.deleteGuest = function(id) {
-      guests = guests.filter(x => x.id !== id);
+      guestLists[currentTargetSide] = guestLists[currentTargetSide].filter(x => x.id !== id);
       saveAndRender();
       showToast("Đã xóa khách mời khỏi danh sách!");
     };
@@ -472,15 +793,9 @@ Gia đình Bác Hùng"></textarea>
       });
     };
 
-    window.copyMessage = function(name, id) {
+    window.copyMessage = function(name) {
       const msg = formatMessage(name);
       copyInvitationMessage(msg).then(() => {
-        // Tự động đánh dấu đã gửi
-        const g = guests.find(x => x.id === id);
-        if (g && !g.sent) {
-          g.sent = true;
-          saveAndRender();
-        }
         showToast(`Đã copy tin nhắn Zalo cho "${name}"! Giờ bạn chỉ cần dán vào khung chat Zalo/Messenger.`);
       }).catch(() => showToast("Trình duyệt chưa cho phép sao chép lời mời."));
     };

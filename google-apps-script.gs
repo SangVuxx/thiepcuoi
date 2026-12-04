@@ -30,7 +30,40 @@ const HEADERS = [
   "Tên trên link mời"
 ];
 
-function doGet() {
+function doGet(e) {
+  const action = e && e.parameter ? String(e.parameter.action || "").trim() : "";
+  if (action === "list") {
+    try {
+      const ss = SpreadsheetApp.getActiveSpreadsheet() || SpreadsheetApp.openById(SPREADSHEET_ID);
+      const sheet = ss.getSheetByName(SHEET_ALL);
+      const rsvps = [];
+      if (sheet && sheet.getLastRow() > 1) {
+        const values = sheet.getRange(2, 1, sheet.getLastRow() - 1, HEADERS.length).getValues();
+        for (let i = 0; i < values.length; i++) {
+          const row = values[i];
+          rsvps.push({
+            time: row[0] instanceof Date
+              ? Utilities.formatDate(row[0], "Asia/Ho_Chi_Minh", "dd/MM/yyyy HH:mm:ss")
+              : String(row[0] || ""),
+            side: String(row[1] || "").trim(),
+            name: String(row[2] || "").trim(),
+            phone: String(row[3] || "").replace(/^'/, "").trim(),
+            count: Number(row[4]) || 1,
+            status: String(row[5] || "Tham dự").trim(),
+            guestParam: String(row[6] || "").trim()
+          });
+        }
+      }
+      return ContentService
+        .createTextOutput(JSON.stringify({ ok: true, rsvps }))
+        .setMimeType(ContentService.MimeType.JSON);
+    } catch (err) {
+      return ContentService
+        .createTextOutput(JSON.stringify({ ok: false, error: String(err), rsvps: [] }))
+        .setMimeType(ContentService.MimeType.JSON);
+    }
+  }
+
   return ContentService
     .createTextOutput(JSON.stringify({
       ok: true,
